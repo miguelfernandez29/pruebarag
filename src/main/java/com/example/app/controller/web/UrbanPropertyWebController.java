@@ -1,11 +1,8 @@
 package com.example.app.controller.web;
 
 import com.example.app.dto.UrbanPropertyDTO;
-import com.example.app.entity.UrbanProperty;
-import com.example.app.service.UrbanPropertyService;
 import com.example.app.service.ReferenceDataService;
-import com.example.app.exception.BusinessValidationException;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.app.service.UrbanPropertyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Controller
@@ -22,155 +20,122 @@ public class UrbanPropertyWebController {
     private final UrbanPropertyService urbanPropertyService;
     private final ReferenceDataService referenceDataService;
 
-    @Autowired
-    public UrbanPropertyWebController(UrbanPropertyService urbanPropertyService, ReferenceDataService referenceDataService) {
+    public UrbanPropertyWebController(UrbanPropertyService urbanPropertyService,
+                                      ReferenceDataService referenceDataService) {
         this.urbanPropertyService = urbanPropertyService;
         this.referenceDataService = referenceDataService;
     }
 
     @GetMapping
-    public String list(
-            @RequestParam(defaultValue = "2024") String aapresenta,
-            @RequestParam(defaultValue = "01") String vftipoimpu,
-            @RequestParam(defaultValue = "00000000000001") String cdpresenta,
-            Model model) {
-        List<UrbanProperty> properties = urbanPropertyService.findAllByDeclaration(aapresenta, vftipoimpu, cdpresenta);
+    public String list(Model model) {
+        List<UrbanPropertyDTO> properties = urbanPropertyService.findAll();
         model.addAttribute("properties", properties);
-        model.addAttribute("aapresenta", aapresenta);
-        model.addAttribute("vftipoimpu", vftipoimpu);
-        model.addAttribute("cdpresenta", cdpresenta);
+        model.addAttribute("title", "Urban Properties");
         return "urban-properties/list";
     }
 
     @GetMapping("/new")
-    public String newProperty(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            @RequestParam String cdsecubien,
-            Model model) {
-        UrbanPropertyDTO dto = new UrbanPropertyDTO();
-        dto.setAapresenta(aapresenta);
-        dto.setVftipoimpu(vftipoimpu);
-        dto.setCdpresenta(cdpresenta);
-        dto.setCdsecubien(cdsecubien);
-        dto.setCdpais("ESP");
-
-        populateFormModel(model, dto, true);
-        return "urban-properties/form";
-    }
-
-    @GetMapping("/edit/{cdsecubien}")
-    public String edit(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            @PathVariable String cdsecubien,
-            Model model) {
-        UrbanProperty property = urbanPropertyService.findById(aapresenta, vftipoimpu, cdpresenta, cdsecubien)
-                .orElseThrow(() -> new RuntimeException("Bien urbano no encontrado"));
-
-        UrbanPropertyDTO dto = mapEntityToDto(property);
-        populateFormModel(model, dto, false);
-        return "urban-properties/form";
-    }
-
-    @PostMapping("/save")
-    public String save(
-            @Valid @ModelAttribute("property") UrbanPropertyDTO dto,
-            BindingResult result,
-            Model model,
-            RedirectAttributes redirectAttributes) {
-        if (result.hasErrors()) {
-            populateFormModel(model, dto, false);
-            return "urban-properties/form";
-        }
-
-        try {
-            boolean exists = urbanPropertyService.findById(dto.getAapresenta(), dto.getVftipoimpu(), dto.getCdpresenta(), dto.getCdsecubien()).isPresent();
-            if (exists) {
-                urbanPropertyService.update(dto);
-                redirectAttributes.addFlashAttribute("successMessage", "Bien urbano actualizado correctamente.");
-            } else {
-                urbanPropertyService.create(dto);
-                redirectAttributes.addFlashAttribute("successMessage", "Bien urbano creado correctamente.");
-            }
-        } catch (BusinessValidationException e) {
-            model.addAttribute("errorMessage", e.getMessage());
-            populateFormModel(model, dto, false);
-            return "urban-properties/form";
-        }
-
-        return "redirect:/assets?aapresenta=" + dto.getAapresenta() +
-                "&vftipoimpu=" + dto.getVftipoimpu() +
-                "&cdpresenta=" + dto.getCdpresenta();
-    }
-
-    @PostMapping("/delete/{cdsecubien}")
-    public String delete(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            @PathVariable String cdsecubien,
-            RedirectAttributes redirectAttributes) {
-        try {
-            urbanPropertyService.delete(aapresenta, vftipoimpu, cdpresenta, cdsecubien);
-            redirectAttributes.addFlashAttribute("successMessage", "Bien urbano eliminado correctamente.");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Error al eliminar: " + e.getMessage());
-        }
-        return "redirect:/assets?aapresenta=" + aapresenta +
-                "&vftipoimpu=" + vftipoimpu +
-                "&cdpresenta=" + cdpresenta;
-    }
-
-    private void populateFormModel(Model model, UrbanPropertyDTO dto, boolean isNew) {
-        model.addAttribute("property", dto);
+    public String showCreateForm(Model model) {
+        UrbanPropertyDTO property = new UrbanPropertyDTO();
+        property.setCountryCode("ESP");
+        property.setTransmissionPercentage(new BigDecimal("100"));
+        property.setUnits(1);
+        model.addAttribute("property", property);
         model.addAttribute("provinces", referenceDataService.getAllProvinces());
-        model.addAttribute("isNew", isNew);
+        model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+        model.addAttribute("title", "New Urban Property");
+        model.addAttribute("action", "create");
+        return "urban-properties/form";
     }
 
-    private UrbanPropertyDTO mapEntityToDto(UrbanProperty entity) {
-        UrbanPropertyDTO dto = new UrbanPropertyDTO();
-        dto.setAapresenta(entity.getAapresenta());
-        dto.setVftipoimpu(entity.getVftipoimpu());
-        dto.setCdpresenta(entity.getCdpresenta());
-        dto.setCdsecubien(entity.getCdsecubien());
-        dto.setCdprovinci(entity.getCdprovinci());
-        dto.setCdmunicipi(entity.getCdmunicipi());
-        dto.setCdpais(entity.getCdpais());
-        dto.setTlrefecata(entity.getTlrefecata());
-        dto.setCdtipobien(entity.getCdtipobien());
-        dto.setCdtipoviap(entity.getCdtipoviap());
-        dto.setTlnombviap(entity.getTlnombviap());
-        dto.setTlnumeviap(entity.getTlnumeviap());
-        dto.setTlcodipost(entity.getTlcodipost());
-        dto.setTlescalera(entity.getTlescalera());
-        dto.setTlpiso(entity.getTlpiso());
-        dto.setTlpuerta(entity.getTlpuerta());
-        dto.setVfduplicad(entity.getVfduplicad());
-        dto.setAaconstruc(entity.getAaconstruc());
-        dto.setCdsituaci1(entity.getCdsituaci1());
-        dto.setCdsituaci2(entity.getCdsituaci2());
-        dto.setItarrendam(entity.getItarrendam());
-        dto.setAacontarre(entity.getAacontarre());
-        dto.setItprotofic(entity.getItprotofic());
-        dto.setItdescalif(entity.getItdescalif());
-        dto.setItvivihabi(entity.getItvivihabi());
-        dto.setPtvivihabi(entity.getPtvivihabi());
-        dto.setNmunidades(entity.getNmunidades());
-        dto.setNmsuperfic(entity.getNmsuperfic());
-        dto.setPtmaxventa(entity.getPtmaxventa());
-        dto.setPtdeclarad(entity.getPtdeclarad());
-        dto.setPtcomproba(entity.getPtcomproba());
-        dto.setPctransmis(entity.getPctransmis());
-        dto.setCdposbien2(entity.getCdposbien2());
-        dto.setItvalorref(entity.getItvalorref());
-        dto.setItvrvalido(entity.getItvrvalido());
-        dto.setItvalbdbi(entity.getItvalbdbi());
-        dto.setPtvalorref(entity.getPtvalorref());
-        dto.setCdzonaurba(entity.getCdzonaurba());
-        dto.setTlobservac(entity.getTlobservac());
-        return dto;
+    @PostMapping("/create")
+    public String create(@Valid @ModelAttribute("property") UrbanPropertyDTO property,
+                         BindingResult result,
+                         Model model,
+                         RedirectAttributes redirectAttributes) {
+        if (result.hasErrors()) {
+            model.addAttribute("provinces", referenceDataService.getAllProvinces());
+            model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+            model.addAttribute("title", "New Urban Property");
+            model.addAttribute("action", "create");
+            return "urban-properties/form";
+        }
+
+        try {
+            urbanPropertyService.create(property);
+            redirectAttributes.addFlashAttribute("successMessage", "Urban property created successfully");
+            return "redirect:/urban-properties";
+        } catch (Exception e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            model.addAttribute("provinces", referenceDataService.getAllProvinces());
+            model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+            model.addAttribute("title", "New Urban Property");
+            model.addAttribute("action", "create");
+            return "urban-properties/form";
+        }
+    }
+
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        UrbanPropertyDTO property = urbanPropertyService.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Urban property not found: " + id));
+        model.addAttribute("property", property);
+        model.addAttribute("provinces", referenceDataService.getAllProvinces());
+        model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+        if (property.getProvinceCode() != null) {
+            model.addAttribute("municipalities",
+                    referenceDataService.getMunicipalitiesByProvince(property.getProvinceCode()));
+        }
+        model.addAttribute("title", "Edit Urban Property");
+        model.addAttribute("action", "update");
+        return "urban-properties/form";
+    }
+
+    @PostMapping("/update/{id}")
+    public String update(@PathVariable Long id,
+                         @Valid @ModelAttribute("property") UrbanPropertyDTO property,
+                         BindingResult result,
+                         Model model,
+                         RedirectAttributes redirectAttributes) {
+        if (result.hasErrors()) {
+            model.addAttribute("provinces", referenceDataService.getAllProvinces());
+            model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+            model.addAttribute("title", "Edit Urban Property");
+            model.addAttribute("action", "update");
+            return "urban-properties/form";
+        }
+
+        try {
+            urbanPropertyService.update(id, property);
+            redirectAttributes.addFlashAttribute("successMessage", "Urban property updated successfully");
+            return "redirect:/urban-properties";
+        } catch (Exception e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            model.addAttribute("provinces", referenceDataService.getAllProvinces());
+            model.addAttribute("propertyTypes", referenceDataService.getUrbanPropertyTypes());
+            model.addAttribute("title", "Edit Urban Property");
+            model.addAttribute("action", "update");
+            return "urban-properties/form";
+        }
+    }
+
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            urbanPropertyService.delete(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Urban property deleted successfully");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/urban-properties";
+    }
+
+    @GetMapping("/view/{id}")
+    public String view(@PathVariable Long id, Model model) {
+        UrbanPropertyDTO property = urbanPropertyService.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Urban property not found: " + id));
+        model.addAttribute("property", property);
+        model.addAttribute("title", "Urban Property Details");
+        return "urban-properties/view";
     }
 }

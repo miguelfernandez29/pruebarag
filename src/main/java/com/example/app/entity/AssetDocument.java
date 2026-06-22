@@ -2,127 +2,256 @@ package com.example.app.entity;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.util.Date;
 
 @Entity
-@Table(name = "ASSET_DOCUMENT")
-@IdClass(AssetDocumentId.class)
+@Table(name = "GATA_BIENDOCU")
 public class AssetDocument {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "AAPRESENTA", length = 4)
-    private String aapresenta;
+    private String presentationYear;
 
-    @Id
     @Column(name = "VFTIPOIMPU", length = 2)
-    private String vftipoimpu;
+    private String taxType;
 
-    @Id
     @Column(name = "CDPRESENTA", length = 14)
-    private String cdpresenta;
+    private String presentationCode;
 
-    @Id
     @Column(name = "CDSECUBIEN", length = 3)
-    private String cdsecubien;
+    private String assetSequence;
 
-    @Column(name = "CDNATBIEN2", length = 2)
-    private String cdnatbien2;
+    @Column(name = "CDNATBIEN2", length = 1)
+    private String assetNature;
 
-    @Column(name = "CDSECUACEM", length = 10)
-    private String cdsecuacem;
+    @Column(name = "CDPOSBIEN2", length = 1)
+    private String positionType;
 
-    @Column(name = "FCCOMPROBA")
-    private LocalDate fccomproba;
-
-    @Column(name = "IDCOMPROBA", length = 50)
-    private String idcomproba;
+    @Column(name = "PCTRANSMIS", precision = 5, scale = 2)
+    private BigDecimal transmissionPercentage;
 
     @Column(name = "PTDECLARAD", precision = 15, scale = 2)
-    private BigDecimal ptdeclarad;
+    private BigDecimal declaredValue;
 
     @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
-    private BigDecimal ptcomproba;
+    private BigDecimal verifiedValue;
+
+    @Column(name = "CDSITBIHE2", length = 2)
+    private String situationCode;
+
+    @Column(name = "CDSECUACEM", length = 3)
+    private String businessAssetSequence;
+
+    @Column(name = "IDCOMPROBA", length = 20)
+    private String verificationId;
+
+    @Column(name = "ITCONFORME", length = 1)
+    private String conformityIndicator;
+
+    @Column(name = "FCCOMPROBA")
+    @Temporal(TemporalType.DATE)
+    private Date verificationDate;
+
+    @Column(name = "NMVALORACI")
+    private Long valuationNumber;
+
+    @Column(name = "PTVALORREF", precision = 15, scale = 2)
+    private BigDecimal referenceValue;
+
+    @Column(name = "ITVALORREF", length = 1)
+    private String hasReferenceValue;
+
+    @Column(name = "ITVRVALIDO", length = 1)
+    private String referenceValueValid;
+
+    @Column(name = "CDSITUVREF", length = 2)
+    private String referenceValueSituation;
+
+    @Column(name = "CDNIFCAUSA", length = 9)
+    private String causantNif;
+
+    @Column(name = "CDSUBCAUSA", length = 2)
+    private String causantSubcode;
 
     public AssetDocument() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getCdnatbien2() {
-        return cdnatbien2;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setCdnatbien2(String cdnatbien2) {
-        this.cdnatbien2 = cdnatbien2;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getCdsecuacem() {
-        return cdsecuacem;
+    public String getAssetNature() {
+        return assetNature;
     }
 
-    public void setCdsecuacem(String cdsecuacem) {
-        this.cdsecuacem = cdsecuacem;
+    public void setAssetNature(String assetNature) {
+        this.assetNature = assetNature;
     }
 
-    public LocalDate getFccomproba() {
-        return fccomproba;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setFccomproba(LocalDate fccomproba) {
-        this.fccomproba = fccomproba;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public String getIdcomproba() {
-        return idcomproba;
+    public BigDecimal getTransmissionPercentage() {
+        return transmissionPercentage;
     }
 
-    public void setIdcomproba(String idcomproba) {
-        this.idcomproba = idcomproba;
+    public void setTransmissionPercentage(BigDecimal transmissionPercentage) {
+        this.transmissionPercentage = transmissionPercentage;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
+    }
+
+    public String getSituationCode() {
+        return situationCode;
+    }
+
+    public void setSituationCode(String situationCode) {
+        this.situationCode = situationCode;
+    }
+
+    public String getBusinessAssetSequence() {
+        return businessAssetSequence;
+    }
+
+    public void setBusinessAssetSequence(String businessAssetSequence) {
+        this.businessAssetSequence = businessAssetSequence;
+    }
+
+    public String getVerificationId() {
+        return verificationId;
+    }
+
+    public void setVerificationId(String verificationId) {
+        this.verificationId = verificationId;
+    }
+
+    public String getConformityIndicator() {
+        return conformityIndicator;
+    }
+
+    public void setConformityIndicator(String conformityIndicator) {
+        this.conformityIndicator = conformityIndicator;
+    }
+
+    public Date getVerificationDate() {
+        return verificationDate;
+    }
+
+    public void setVerificationDate(Date verificationDate) {
+        this.verificationDate = verificationDate;
+    }
+
+    public Long getValuationNumber() {
+        return valuationNumber;
+    }
+
+    public void setValuationNumber(Long valuationNumber) {
+        this.valuationNumber = valuationNumber;
+    }
+
+    public BigDecimal getReferenceValue() {
+        return referenceValue;
+    }
+
+    public void setReferenceValue(BigDecimal referenceValue) {
+        this.referenceValue = referenceValue;
+    }
+
+    public String getHasReferenceValue() {
+        return hasReferenceValue;
+    }
+
+    public void setHasReferenceValue(String hasReferenceValue) {
+        this.hasReferenceValue = hasReferenceValue;
+    }
+
+    public String getReferenceValueValid() {
+        return referenceValueValid;
+    }
+
+    public void setReferenceValueValid(String referenceValueValid) {
+        this.referenceValueValid = referenceValueValid;
+    }
+
+    public String getReferenceValueSituation() {
+        return referenceValueSituation;
+    }
+
+    public void setReferenceValueSituation(String referenceValueSituation) {
+        this.referenceValueSituation = referenceValueSituation;
+    }
+
+    public String getCausantNif() {
+        return causantNif;
+    }
+
+    public void setCausantNif(String causantNif) {
+        this.causantNif = causantNif;
+    }
+
+    public String getCausantSubcode() {
+        return causantSubcode;
+    }
+
+    public void setCausantSubcode(String causantSubcode) {
+        this.causantSubcode = causantSubcode;
     }
 }

@@ -1,18 +1,33 @@
 package com.example.app.entity;
 
+import javax.persistence.*;
+
+@Entity
+@Table(name = "SUCA_MUNICIPIO")
 public class Municipality {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "CDPROVINCI", length = 2)
     private String provinceCode;
+
+    @Column(name = "CDMUNICIPI", length = 3)
     private String code;
-    private String name;
+
+    @Column(name = "DSMUNICIPI", length = 100)
+    private String description;
 
     public Municipality() {
     }
 
-    public Municipality(String provinceCode, String code, String name) {
-        this.provinceCode = provinceCode;
-        this.code = code;
-        this.name = name;
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getProvinceCode() {
@@ -31,11 +46,11 @@ public class Municipality {
         this.code = code;
     }
 
-    public String getName() {
-        return name;
+    public String getDescription() {
+        return description;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

@@ -1,297 +1,299 @@
 package com.example.app.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
-import javax.persistence.IdClass;
-import javax.persistence.Column;
-import java.io.Serializable;
+import javax.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "GATA_BIENRUST")
-@IdClass(AssetDocumentId.class)
-public class RuralProperty implements Serializable {
+public class RuralProperty {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "AAPRESENTA", length = 4)
-    private String aapresenta;
+    private String presentationYear;
 
-    @Id
     @Column(name = "VFTIPOIMPU", length = 2)
-    private String vftipoimpu;
+    private String taxType;
 
-    @Id
     @Column(name = "CDPRESENTA", length = 14)
-    private String cdpresenta;
+    private String presentationCode;
 
-    @Id
     @Column(name = "CDSECUBIEN", length = 3)
-    private String cdsecubien;
+    private String assetSequence;
 
     @Column(name = "CDPROVINCI", length = 2)
-    private String cdprovinci;
+    private String provinceCode;
 
     @Column(name = "CDMUNICIPI", length = 3)
-    private String cdmunicipi;
-
-    @Column(name = "CDPAIS", length = 3)
-    private String cdpais;
-
-    @Column(name = "TLREFECATA", length = 20)
-    private String tlrefecata;
-
-    @Column(name = "CDTIPOBIEN", length = 2)
-    private String cdtipobien;
+    private String municipalityCode;
 
     @Column(name = "TLCODIPOST", length = 5)
-    private String tlcodipost;
+    private String postalCode;
 
-    @Column(name = "TLPOLIGONO", length = 10)
-    private String tlpoligono;
+    @Column(name = "CDPAIS", length = 3)
+    private String countryCode;
 
-    @Column(name = "TLPARCELA", length = 10)
-    private String tlparcela;
+    @Column(name = "TLREFECATA", length = 20)
+    private String cadastralReference;
+
+    @Column(name = "TLPOLIGONO", length = 5)
+    private String polygon;
+
+    @Column(name = "TLPARCELA", length = 5)
+    private String parcel;
 
     @Column(name = "TLPARAJE", length = 50)
-    private String tlparaje;
+    private String location;
 
-    @Column(name = "CDUNIMEDI1", length = 3)
-    private String cdunimedi1;
-
-    @Column(name = "CDUNIMEDI2", length = 2)
-    private String cdunimedi2;
-
-    @Column(name = "NMSUPERFIC", precision = 14, scale = 4)
-    private BigDecimal nmsuperfic;
-
-    @Column(name = "PTDECLARAD", precision = 15, scale = 2)
-    private BigDecimal ptdeclarad;
-
-    @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
-    private BigDecimal ptcomproba;
-
-    @Column(name = "PCTRANSMIS", precision = 5, scale = 2)
-    private BigDecimal pctransmis;
+    @Column(name = "CDTIPOBIEN", length = 2)
+    private String propertyType;
 
     @Column(name = "CDPOSBIEN2", length = 1)
-    private String cdposbien2;
+    private String positionType;
 
-    @Column(name = "ITVALORREF", length = 1)
-    private String itvalorref;
+    @Column(name = "PCTRANSMIS", precision = 5, scale = 2)
+    private BigDecimal transmissionPercentage;
 
-    @Column(name = "ITVRVALIDO", length = 1)
-    private String itvrvalido;
+    @Column(name = "CDUNIMEDI1", length = 3)
+    private String measurementUnitType;
 
-    @Column(name = "ITVALBDBI", length = 1)
-    private String itvalbdbi;
+    @Column(name = "CDUNIMEDI2", length = 2)
+    private String measurementUnit;
 
-    @Column(name = "PTVALORREF", precision = 15, scale = 2)
-    private BigDecimal ptvalorref;
+    @Column(name = "NMSUPERFIC", precision = 14, scale = 4)
+    private BigDecimal surfaceArea;
+
+    @Column(name = "PTDECLARAD", precision = 15, scale = 2)
+    private BigDecimal declaredValue;
+
+    @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
+    private BigDecimal verifiedValue;
+
+    @Column(name = "CDTPGANAD2", length = 2)
+    private String livestockType;
 
     @Column(name = "TLOBSERVAC", length = 200)
-    private String tlobservac;
+    private String observations;
+
+    @Column(name = "PTVALORREF", precision = 15, scale = 2)
+    private BigDecimal referenceValue;
+
+    @Column(name = "ITVALORREF", length = 1)
+    private String hasReferenceValue;
+
+    @Column(name = "ITVRVALIDO", length = 1)
+    private String referenceValueValid;
 
     public RuralProperty() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getCdprovinci() {
-        return cdprovinci;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setCdprovinci(String cdprovinci) {
-        this.cdprovinci = cdprovinci;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getCdmunicipi() {
-        return cdmunicipi;
+    public String getProvinceCode() {
+        return provinceCode;
     }
 
-    public void setCdmunicipi(String cdmunicipi) {
-        this.cdmunicipi = cdmunicipi;
+    public void setProvinceCode(String provinceCode) {
+        this.provinceCode = provinceCode;
     }
 
-    public String getCdpais() {
-        return cdpais;
+    public String getMunicipalityCode() {
+        return municipalityCode;
     }
 
-    public void setCdpais(String cdpais) {
-        this.cdpais = cdpais;
+    public void setMunicipalityCode(String municipalityCode) {
+        this.municipalityCode = municipalityCode;
     }
 
-    public String getTlrefecata() {
-        return tlrefecata;
+    public String getPostalCode() {
+        return postalCode;
     }
 
-    public void setTlrefecata(String tlrefecata) {
-        this.tlrefecata = tlrefecata;
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
     }
 
-    public String getCdtipobien() {
-        return cdtipobien;
+    public String getCountryCode() {
+        return countryCode;
     }
 
-    public void setCdtipobien(String cdtipobien) {
-        this.cdtipobien = cdtipobien;
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
     }
 
-    public String getTlcodipost() {
-        return tlcodipost;
+    public String getCadastralReference() {
+        return cadastralReference;
     }
 
-    public void setTlcodipost(String tlcodipost) {
-        this.tlcodipost = tlcodipost;
+    public void setCadastralReference(String cadastralReference) {
+        this.cadastralReference = cadastralReference;
     }
 
-    public String getTlpoligono() {
-        return tlpoligono;
+    public String getPolygon() {
+        return polygon;
     }
 
-    public void setTlpoligono(String tlpoligono) {
-        this.tlpoligono = tlpoligono;
+    public void setPolygon(String polygon) {
+        this.polygon = polygon;
     }
 
-    public String getTlparcela() {
-        return tlparcela;
+    public String getParcel() {
+        return parcel;
     }
 
-    public void setTlparcela(String tlparcela) {
-        this.tlparcela = tlparcela;
+    public void setParcel(String parcel) {
+        this.parcel = parcel;
     }
 
-    public String getTlparaje() {
-        return tlparaje;
+    public String getLocation() {
+        return location;
     }
 
-    public void setTlparaje(String tlparaje) {
-        this.tlparaje = tlparaje;
+    public void setLocation(String location) {
+        this.location = location;
     }
 
-    public String getCdunimedi1() {
-        return cdunimedi1;
+    public String getPropertyType() {
+        return propertyType;
     }
 
-    public void setCdunimedi1(String cdunimedi1) {
-        this.cdunimedi1 = cdunimedi1;
+    public void setPropertyType(String propertyType) {
+        this.propertyType = propertyType;
     }
 
-    public String getCdunimedi2() {
-        return cdunimedi2;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setCdunimedi2(String cdunimedi2) {
-        this.cdunimedi2 = cdunimedi2;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public BigDecimal getNmsuperfic() {
-        return nmsuperfic;
+    public BigDecimal getTransmissionPercentage() {
+        return transmissionPercentage;
     }
 
-    public void setNmsuperfic(BigDecimal nmsuperfic) {
-        this.nmsuperfic = nmsuperfic;
+    public void setTransmissionPercentage(BigDecimal transmissionPercentage) {
+        this.transmissionPercentage = transmissionPercentage;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public String getMeasurementUnitType() {
+        return measurementUnitType;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setMeasurementUnitType(String measurementUnitType) {
+        this.measurementUnitType = measurementUnitType;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public String getMeasurementUnit() {
+        return measurementUnit;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setMeasurementUnit(String measurementUnit) {
+        this.measurementUnit = measurementUnit;
     }
 
-    public BigDecimal getPctransmis() {
-        return pctransmis;
+    public BigDecimal getSurfaceArea() {
+        return surfaceArea;
     }
 
-    public void setPctransmis(BigDecimal pctransmis) {
-        this.pctransmis = pctransmis;
+    public void setSurfaceArea(BigDecimal surfaceArea) {
+        this.surfaceArea = surfaceArea;
     }
 
-    public String getCdposbien2() {
-        return cdposbien2;
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
     }
 
-    public void setCdposbien2(String cdposbien2) {
-        this.cdposbien2 = cdposbien2;
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
     }
 
-    public String getItvalorref() {
-        return itvalorref;
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
     }
 
-    public void setItvalorref(String itvalorref) {
-        this.itvalorref = itvalorref;
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
     }
 
-    public String getItvrvalido() {
-        return itvrvalido;
+    public String getLivestockType() {
+        return livestockType;
     }
 
-    public void setItvrvalido(String itvrvalido) {
-        this.itvrvalido = itvrvalido;
+    public void setLivestockType(String livestockType) {
+        this.livestockType = livestockType;
     }
 
-    public String getItvalbdbi() {
-        return itvalbdbi;
+    public String getObservations() {
+        return observations;
     }
 
-    public void setItvalbdbi(String itvalbdbi) {
-        this.itvalbdbi = itvalbdbi;
+    public void setObservations(String observations) {
+        this.observations = observations;
     }
 
-    public BigDecimal getPtvalorref() {
-        return ptvalorref;
+    public BigDecimal getReferenceValue() {
+        return referenceValue;
     }
 
-    public void setPtvalorref(BigDecimal ptvalorref) {
-        this.ptvalorref = ptvalorref;
+    public void setReferenceValue(BigDecimal referenceValue) {
+        this.referenceValue = referenceValue;
     }
 
-    public String getTlobservac() {
-        return tlobservac;
+    public String getHasReferenceValue() {
+        return hasReferenceValue;
     }
 
-    public void setTlobservac(String tlobservac) {
-        this.tlobservac = tlobservac;
+    public void setHasReferenceValue(String hasReferenceValue) {
+        this.hasReferenceValue = hasReferenceValue;
+    }
+
+    public String getReferenceValueValid() {
+        return referenceValueValid;
+    }
+
+    public void setReferenceValueValid(String referenceValueValid) {
+        this.referenceValueValid = referenceValueValid;
     }
 }

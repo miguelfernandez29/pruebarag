@@ -16,10 +16,10 @@ public class GenericData {
     @Column(name = "CDDATOGENA", length = 2)
     private String dataCode;
 
-    @Column(name = "DSABREV", length = 100)
+    @Column(name = "DSABREV", length = 50)
     private String abbreviation;
 
-    @Column(name = "DSDATOGENA", length = 200)
+    @Column(name = "DSDATOGENA", length = 100)
     private String description;
 
     public GenericData() {

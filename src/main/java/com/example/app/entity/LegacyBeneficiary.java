@@ -1,136 +1,134 @@
 package com.example.app.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
-import javax.persistence.IdClass;
-import javax.persistence.Column;
-import java.io.Serializable;
+import javax.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "GATA_BIENLEGA")
-@IdClass(LegacyBeneficiaryId.class)
-public class LegacyBeneficiary implements Serializable {
+public class LegacyBeneficiary {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "AAPRESENTA", length = 4)
-    private String aapresenta;
+    private String presentationYear;
 
-    @Id
     @Column(name = "VFTIPOIMPU", length = 2)
-    private String vftipoimpu;
+    private String taxType;
 
-    @Id
     @Column(name = "CDPRESENTA", length = 14)
-    private String cdpresenta;
+    private String presentationCode;
 
-    @Id
     @Column(name = "CDSECUBIEN", length = 3)
-    private String cdsecubien;
+    private String assetSequence;
 
-    @Id
-    @Column(name = "CDNIFCAUSA", length = 9)
-    private String cdnifcausa;
-
-    @Id
-    @Column(name = "CDSUBCAUSA", length = 2)
-    private String cdsubcausa;
-
-    @Id
     @Column(name = "CDNIFSUPAS", length = 9)
-    private String cdnifsupas;
+    private String beneficiaryNif;
 
-    @Id
     @Column(name = "CDSUBSUPAS", length = 2)
-    private String cdsubsupas;
+    private String beneficiarySubcode;
+
+    @Column(name = "TLNOMBRE", length = 100)
+    private String beneficiaryName;
 
     @Column(name = "PCLEGADOSP", precision = 5, scale = 2)
-    private BigDecimal pclegadosp;
+    private BigDecimal legacyPercentage;
 
-    @Column(name = "CDTPADQUI2", length = 1)
-    private String cdtpadqui2;
+    @Column(name = "CDTIPOADQU", length = 2)
+    private String acquisitionType;
+
+    @Column(name = "ITLEGADO", length = 1)
+    private String legacyIndicator;
 
     public LegacyBeneficiary() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getCdnifcausa() {
-        return cdnifcausa;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setCdnifcausa(String cdnifcausa) {
-        this.cdnifcausa = cdnifcausa;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getCdsubcausa() {
-        return cdsubcausa;
+    public String getBeneficiaryNif() {
+        return beneficiaryNif;
     }
 
-    public void setCdsubcausa(String cdsubcausa) {
-        this.cdsubcausa = cdsubcausa;
+    public void setBeneficiaryNif(String beneficiaryNif) {
+        this.beneficiaryNif = beneficiaryNif;
     }
 
-    public String getCdnifsupas() {
-        return cdnifsupas;
+    public String getBeneficiarySubcode() {
+        return beneficiarySubcode;
     }
 
-    public void setCdnifsupas(String cdnifsupas) {
-        this.cdnifsupas = cdnifsupas;
+    public void setBeneficiarySubcode(String beneficiarySubcode) {
+        this.beneficiarySubcode = beneficiarySubcode;
     }
 
-    public String getCdsubsupas() {
-        return cdsubsupas;
+    public String getBeneficiaryName() {
+        return beneficiaryName;
     }
 
-    public void setCdsubsupas(String cdsubsupas) {
-        this.cdsubsupas = cdsubsupas;
+    public void setBeneficiaryName(String beneficiaryName) {
+        this.beneficiaryName = beneficiaryName;
     }
 
-    public BigDecimal getPclegadosp() {
-        return pclegadosp;
+    public BigDecimal getLegacyPercentage() {
+        return legacyPercentage;
     }
 
-    public void setPclegadosp(BigDecimal pclegadosp) {
-        this.pclegadosp = pclegadosp;
+    public void setLegacyPercentage(BigDecimal legacyPercentage) {
+        this.legacyPercentage = legacyPercentage;
     }
 
-    public String getCdtpadqui2() {
-        return cdtpadqui2;
+    public String getAcquisitionType() {
+        return acquisitionType;
     }
 
-    public void setCdtpadqui2(String cdtpadqui2) {
-        this.cdtpadqui2 = cdtpadqui2;
+    public void setAcquisitionType(String acquisitionType) {
+        this.acquisitionType = acquisitionType;
+    }
+
+    public String getLegacyIndicator() {
+        return legacyIndicator;
+    }
+
+    public void setLegacyIndicator(String legacyIndicator) {
+        this.legacyIndicator = legacyIndicator;
     }
 }

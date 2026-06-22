@@ -1,102 +1,72 @@
 package com.example.app.dto;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Positive;
-import javax.validation.constraints.Size;
-import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Max;
-import javax.validation.constraints.Min;
+import javax.validation.constraints.*;
 import java.math.BigDecimal;
 
 public class RuralPropertyDTO {
 
-    @NotBlank(message = "Presentation year is required")
-    @Size(max = 4)
+    private Long id;
     private String presentationYear;
-
-    @NotBlank(message = "Tax type is required")
-    @Size(max = 2)
     private String taxType;
-
-    @NotBlank(message = "Presentation code is required")
-    @Size(max = 10)
     private String presentationCode;
-
-    @NotBlank(message = "Asset sequence is required")
-    @Size(max = 3)
     private String assetSequence;
 
-    @Size(min = 2, max = 2)
+    @NotBlank(message = "Province code is required")
     private String provinceCode;
 
-    private String provinceName;
+    private String provinceDescription;
 
-    @Size(max = 3)
+    @NotBlank(message = "Municipality code is required")
     private String municipalityCode;
 
-    private String municipalityName;
-
-    @Size(max = 5)
+    private String municipalityDescription;
     private String postalCode;
-
-    @Size(max = 3)
     private String countryCode;
-
-    @Size(max = 25)
     private String cadastralReference;
-
-    @Size(max = 10)
     private String polygon;
-
-    @Size(max = 10)
     private String parcel;
-
-    @Size(max = 100)
     private String location;
 
-    @Size(max = 2)
+    @NotBlank(message = "Property type is required")
     private String propertyType;
 
     private String propertyTypeDescription;
-
-    @Size(max = 3)
-    private String measurementUnitType;
-
-    @Size(max = 2)
-    private String measurementUnit;
-
-    private String measurementUnitDescription;
-
-    @Positive(message = "Surface area must be positive")
-    private BigDecimal surfaceArea;
-
-    @Positive(message = "Declared value must be positive")
-    private BigDecimal declaredValue;
-
-    @Positive(message = "Verified value must be positive")
-    private BigDecimal verifiedValue;
-
-    @Min(value = 0, message = "Transmission percentage must be at least 0")
-    @Max(value = 100, message = "Transmission percentage cannot exceed 100")
-    private BigDecimal transmissionPercentage;
-
-    @Pattern(regexp = "^[PG]$", message = "Position type must be P or G")
     private String positionType;
 
-    private String referenceValueIndicator;
+    @DecimalMin(value = "0.01", message = "Transmission percentage must be greater than 0")
+    @DecimalMax(value = "100.00", message = "Transmission percentage cannot exceed 100")
+    private BigDecimal transmissionPercentage;
 
-    private String validReferenceValueIndicator;
+    private String measurementUnitType;
+    private String measurementUnit;
+    private String measurementUnitDescription;
 
-    private BigDecimal referenceValue;
+    @DecimalMin(value = "0.00", message = "Surface area cannot be negative")
+    private BigDecimal surfaceArea;
 
-    @Size(max = 500)
+    @NotNull(message = "Declared value is required")
+    @DecimalMin(value = "0.01", message = "Declared value must be greater than 0")
+    private BigDecimal declaredValue;
+
+    @DecimalMin(value = "0.00", message = "Verified value cannot be negative")
+    private BigDecimal verifiedValue;
+
+    private String livestockType;
     private String observations;
-
-    private BigDecimal calculatedVerifiedValue;
-
-    private String conformityStatus;
+    private BigDecimal referenceValue;
+    private String hasReferenceValue;
+    private String referenceValueValid;
+    private BigDecimal transmissionValue;
 
     public RuralPropertyDTO() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getPresentationYear() {
@@ -139,12 +109,12 @@ public class RuralPropertyDTO {
         this.provinceCode = provinceCode;
     }
 
-    public String getProvinceName() {
-        return provinceName;
+    public String getProvinceDescription() {
+        return provinceDescription;
     }
 
-    public void setProvinceName(String provinceName) {
-        this.provinceName = provinceName;
+    public void setProvinceDescription(String provinceDescription) {
+        this.provinceDescription = provinceDescription;
     }
 
     public String getMunicipalityCode() {
@@ -155,12 +125,12 @@ public class RuralPropertyDTO {
         this.municipalityCode = municipalityCode;
     }
 
-    public String getMunicipalityName() {
-        return municipalityName;
+    public String getMunicipalityDescription() {
+        return municipalityDescription;
     }
 
-    public void setMunicipalityName(String municipalityName) {
-        this.municipalityName = municipalityName;
+    public void setMunicipalityDescription(String municipalityDescription) {
+        this.municipalityDescription = municipalityDescription;
     }
 
     public String getPostalCode() {
@@ -227,6 +197,22 @@ public class RuralPropertyDTO {
         this.propertyTypeDescription = propertyTypeDescription;
     }
 
+    public String getPositionType() {
+        return positionType;
+    }
+
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
+    }
+
+    public BigDecimal getTransmissionPercentage() {
+        return transmissionPercentage;
+    }
+
+    public void setTransmissionPercentage(BigDecimal transmissionPercentage) {
+        this.transmissionPercentage = transmissionPercentage;
+    }
+
     public String getMeasurementUnitType() {
         return measurementUnitType;
     }
@@ -275,44 +261,12 @@ public class RuralPropertyDTO {
         this.verifiedValue = verifiedValue;
     }
 
-    public BigDecimal getTransmissionPercentage() {
-        return transmissionPercentage;
+    public String getLivestockType() {
+        return livestockType;
     }
 
-    public void setTransmissionPercentage(BigDecimal transmissionPercentage) {
-        this.transmissionPercentage = transmissionPercentage;
-    }
-
-    public String getPositionType() {
-        return positionType;
-    }
-
-    public void setPositionType(String positionType) {
-        this.positionType = positionType;
-    }
-
-    public String getReferenceValueIndicator() {
-        return referenceValueIndicator;
-    }
-
-    public void setReferenceValueIndicator(String referenceValueIndicator) {
-        this.referenceValueIndicator = referenceValueIndicator;
-    }
-
-    public String getValidReferenceValueIndicator() {
-        return validReferenceValueIndicator;
-    }
-
-    public void setValidReferenceValueIndicator(String validReferenceValueIndicator) {
-        this.validReferenceValueIndicator = validReferenceValueIndicator;
-    }
-
-    public BigDecimal getReferenceValue() {
-        return referenceValue;
-    }
-
-    public void setReferenceValue(BigDecimal referenceValue) {
-        this.referenceValue = referenceValue;
+    public void setLivestockType(String livestockType) {
+        this.livestockType = livestockType;
     }
 
     public String getObservations() {
@@ -323,19 +277,35 @@ public class RuralPropertyDTO {
         this.observations = observations;
     }
 
-    public BigDecimal getCalculatedVerifiedValue() {
-        return calculatedVerifiedValue;
+    public BigDecimal getReferenceValue() {
+        return referenceValue;
     }
 
-    public void setCalculatedVerifiedValue(BigDecimal calculatedVerifiedValue) {
-        this.calculatedVerifiedValue = calculatedVerifiedValue;
+    public void setReferenceValue(BigDecimal referenceValue) {
+        this.referenceValue = referenceValue;
     }
 
-    public String getConformityStatus() {
-        return conformityStatus;
+    public String getHasReferenceValue() {
+        return hasReferenceValue;
     }
 
-    public void setConformityStatus(String conformityStatus) {
-        this.conformityStatus = conformityStatus;
+    public void setHasReferenceValue(String hasReferenceValue) {
+        this.hasReferenceValue = hasReferenceValue;
+    }
+
+    public String getReferenceValueValid() {
+        return referenceValueValid;
+    }
+
+    public void setReferenceValueValid(String referenceValueValid) {
+        this.referenceValueValid = referenceValueValid;
+    }
+
+    public BigDecimal getTransmissionValue() {
+        return transmissionValue;
+    }
+
+    public void setTransmissionValue(BigDecimal transmissionValue) {
+        this.transmissionValue = transmissionValue;
     }
 }

@@ -1,55 +1,67 @@
 package com.example.app.service;
 
-import com.example.app.entity.ReferenceData;
-import com.example.app.entity.Province;
-import com.example.app.entity.Municipality;
+import com.example.app.entity.*;
+import com.example.app.repository.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
+@Transactional(readOnly = true)
 public class ReferenceDataService {
 
-    public List<ReferenceData> getNatureTypes() {
-        List<ReferenceData> types = new ArrayList<>();
-        types.add(new ReferenceData("01", "Inmueble urbano"));
-        types.add(new ReferenceData("02", "Inmueble rústico"));
-        types.add(new ReferenceData("03", "Vehículo"));
-        types.add(new ReferenceData("04", "Cuenta bancaria"));
-        types.add(new ReferenceData("05", "Valores"));
-        types.add(new ReferenceData("06", "Otros bienes muebles"));
-        return types;
-    }
+    private final ProvinceRepository provinceRepository;
+    private final MunicipalityRepository municipalityRepository;
+    private final GenericDataRepository genericDataRepository;
+    private final PropertyTypeRepository propertyTypeRepository;
 
-    public List<ReferenceData> getPositionTypes() {
-        List<ReferenceData> types = new ArrayList<>();
-        types.add(new ReferenceData("01", "Propietario"));
-        types.add(new ReferenceData("02", "Usufructuario"));
-        types.add(new ReferenceData("03", "Nudo propietario"));
-        return types;
+    public ReferenceDataService(ProvinceRepository provinceRepository,
+                                MunicipalityRepository municipalityRepository,
+                                GenericDataRepository genericDataRepository,
+                                PropertyTypeRepository propertyTypeRepository) {
+        this.provinceRepository = provinceRepository;
+        this.municipalityRepository = municipalityRepository;
+        this.genericDataRepository = genericDataRepository;
+        this.propertyTypeRepository = propertyTypeRepository;
     }
 
     public List<Province> getAllProvinces() {
-        List<Province> provinces = new ArrayList<>();
-        provinces.add(new Province("01", "Álava"));
-        provinces.add(new Province("02", "Albacete"));
-        provinces.add(new Province("03", "Alicante"));
-        provinces.add(new Province("28", "Madrid"));
-        provinces.add(new Province("08", "Barcelona"));
-        return provinces;
+        return provinceRepository.findAll();
     }
 
-    public List<Municipality> getMunicipalitiesByProvince(String cdprov) {
-        List<Municipality> municipalities = new ArrayList<>();
-        if ("28".equals(cdprov)) {
-            municipalities.add(new Municipality("28", "001", "Madrid"));
-            municipalities.add(new Municipality("28", "002", "Alcalá de Henares"));
-            municipalities.add(new Municipality("28", "003", "Getafe"));
-        } else if ("08".equals(cdprov)) {
-            municipalities.add(new Municipality("08", "001", "Barcelona"));
-            municipalities.add(new Municipality("08", "002", "Hospitalet de Llobregat"));
-        }
-        return municipalities;
+    public Optional<Province> getProvinceByCode(String code) {
+        return provinceRepository.findById(code);
+    }
+
+    public List<Municipality> getMunicipalitiesByProvince(String provinceCode) {
+        return municipalityRepository.findByProvinceCode(provinceCode);
+    }
+
+    public Optional<Municipality> getMunicipalityByCode(String provinceCode, String municipalityCode) {
+        return municipalityRepository.findByProvinceCodeAndCode(provinceCode, municipalityCode);
+    }
+
+    public List<GenericData> getAssetNatures() {
+        return genericDataRepository.findByDataType("110");
+    }
+
+    public List<GenericData> getPositionTypes() {
+        return genericDataRepository.findByDataType("104");
+    }
+
+    public List<PropertyType> getUrbanPropertyTypes() {
+        return propertyTypeRepository.findByNatureType1AndNatureType2AndInactiveIndicatorAndElementType(
+                "110", "U", "N", "BI");
+    }
+
+    public List<PropertyType> getRuralPropertyTypes() {
+        return propertyTypeRepository.findByNatureType1AndNatureType2AndInactiveIndicatorAndElementType(
+                "110", "R", "N", "BI");
+    }
+
+    public Optional<GenericData> getGenericDataByTypeAndCode(String dataType, String dataCode) {
+        return genericDataRepository.findByDataTypeAndDataCode(dataType, dataCode);
     }
 }

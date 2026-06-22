@@ -1,187 +1,212 @@
 package com.example.app.dto;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
+import javax.validation.constraints.*;
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.util.Date;
 
 public class VehicleDTO {
 
-    @NotBlank(message = "Año de presentación es obligatorio")
-    @Size(max = 4)
-    private String aapresenta;
+    private Long id;
+    private String presentationYear;
+    private String taxType;
+    private String presentationCode;
+    private String assetSequence;
 
-    @NotBlank(message = "Tipo de impuesto es obligatorio")
-    @Size(max = 2)
-    private String vftipoimpu;
+    @NotNull(message = "Registration date is required")
+    private Date registrationDate;
 
-    @NotBlank(message = "Código de presentación es obligatorio")
-    @Size(max = 14)
-    private String cdpresenta;
+    @NotBlank(message = "Vehicle type is required")
+    private String vehicleType;
 
-    @Size(max = 3)
-    private String cdsecubien;
+    private String vehicleTypeDescription;
 
-    private LocalDate fcmatricul;
-    private LocalDate fcvehicata;
+    @NotBlank(message = "Brand is required")
+    private String brand;
 
-    @Size(max = 1)
-    private String cdvehitipo;
+    private String brandDescription;
+    private String model;
+    private String modelDescription;
 
-    @Size(max = 3)
-    private String cdvehimarc;
+    @Min(value = 0, message = "Engine displacement cannot be negative")
+    private Integer engineDisplacement;
 
-    @Size(max = 6)
-    private String cdvehimode;
+    private String positionType;
 
-    private Integer nmcilindcc;
-    private BigDecimal ptdeclarad;
-    private BigDecimal ptcomproba;
-    private BigDecimal pctitulari;
+    @DecimalMin(value = "0.01", message = "Ownership percentage must be greater than 0")
+    @DecimalMax(value = "100.00", message = "Ownership percentage cannot exceed 100")
+    private BigDecimal ownershipPercentage;
 
-    @Size(max = 200)
-    private String tlobservac;
+    @NotNull(message = "Declared value is required")
+    @DecimalMin(value = "0.01", message = "Declared value must be greater than 0")
+    private BigDecimal declaredValue;
 
-    private String dsvehitipo;
-    private String dsvehimarc;
-    private String dsabrevModelo;
+    @DecimalMin(value = "0.00", message = "Verified value cannot be negative")
+    private BigDecimal verifiedValue;
+
+    private BigDecimal catalogValue;
+    private String observations;
+    private BigDecimal transmissionValue;
 
     public VehicleDTO() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public LocalDate getFcmatricul() {
-        return fcmatricul;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setFcmatricul(LocalDate fcmatricul) {
-        this.fcmatricul = fcmatricul;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public LocalDate getFcvehicata() {
-        return fcvehicata;
+    public Date getRegistrationDate() {
+        return registrationDate;
     }
 
-    public void setFcvehicata(LocalDate fcvehicata) {
-        this.fcvehicata = fcvehicata;
+    public void setRegistrationDate(Date registrationDate) {
+        this.registrationDate = registrationDate;
     }
 
-    public String getCdvehitipo() {
-        return cdvehitipo;
+    public String getVehicleType() {
+        return vehicleType;
     }
 
-    public void setCdvehitipo(String cdvehitipo) {
-        this.cdvehitipo = cdvehitipo;
+    public void setVehicleType(String vehicleType) {
+        this.vehicleType = vehicleType;
     }
 
-    public String getCdvehimarc() {
-        return cdvehimarc;
+    public String getVehicleTypeDescription() {
+        return vehicleTypeDescription;
     }
 
-    public void setCdvehimarc(String cdvehimarc) {
-        this.cdvehimarc = cdvehimarc;
+    public void setVehicleTypeDescription(String vehicleTypeDescription) {
+        this.vehicleTypeDescription = vehicleTypeDescription;
     }
 
-    public String getCdvehimode() {
-        return cdvehimode;
+    public String getBrand() {
+        return brand;
     }
 
-    public void setCdvehimode(String cdvehimode) {
-        this.cdvehimode = cdvehimode;
+    public void setBrand(String brand) {
+        this.brand = brand;
     }
 
-    public Integer getNmcilindcc() {
-        return nmcilindcc;
+    public String getBrandDescription() {
+        return brandDescription;
     }
 
-    public void setNmcilindcc(Integer nmcilindcc) {
-        this.nmcilindcc = nmcilindcc;
+    public void setBrandDescription(String brandDescription) {
+        this.brandDescription = brandDescription;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public String getModel() {
+        return model;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setModel(String model) {
+        this.model = model;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public String getModelDescription() {
+        return modelDescription;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setModelDescription(String modelDescription) {
+        this.modelDescription = modelDescription;
     }
 
-    public BigDecimal getPctitulari() {
-        return pctitulari;
+    public Integer getEngineDisplacement() {
+        return engineDisplacement;
     }
 
-    public void setPctitulari(BigDecimal pctitulari) {
-        this.pctitulari = pctitulari;
+    public void setEngineDisplacement(Integer engineDisplacement) {
+        this.engineDisplacement = engineDisplacement;
     }
 
-    public String getTlobservac() {
-        return tlobservac;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setTlobservac(String tlobservac) {
-        this.tlobservac = tlobservac;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public String getDsvehitipo() {
-        return dsvehitipo;
+    public BigDecimal getOwnershipPercentage() {
+        return ownershipPercentage;
     }
 
-    public void setDsvehitipo(String dsvehitipo) {
-        this.dsvehitipo = dsvehitipo;
+    public void setOwnershipPercentage(BigDecimal ownershipPercentage) {
+        this.ownershipPercentage = ownershipPercentage;
     }
 
-    public String getDsvehimarc() {
-        return dsvehimarc;
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
     }
 
-    public void setDsvehimarc(String dsvehimarc) {
-        this.dsvehimarc = dsvehimarc;
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
     }
 
-    public String getDsabrevModelo() {
-        return dsabrevModelo;
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
     }
 
-    public void setDsabrevModelo(String dsabrevModelo) {
-        this.dsabrevModelo = dsabrevModelo;
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
+    }
+
+    public BigDecimal getCatalogValue() {
+        return catalogValue;
+    }
+
+    public void setCatalogValue(BigDecimal catalogValue) {
+        this.catalogValue = catalogValue;
+    }
+
+    public String getObservations() {
+        return observations;
+    }
+
+    public void setObservations(String observations) {
+        this.observations = observations;
+    }
+
+    public BigDecimal getTransmissionValue() {
+        return transmissionValue;
+    }
+
+    public void setTransmissionValue(BigDecimal transmissionValue) {
+        this.transmissionValue = transmissionValue;
     }
 }

@@ -1,121 +1,122 @@
 package com.example.app.service;
 
-import com.example.app.dto.LegacyBeneficiaryDTO;
 import com.example.app.entity.LegacyBeneficiary;
-import com.example.app.entity.LegacyBeneficiaryId;
-import com.example.app.exception.BusinessValidationException;
-import com.example.app.exception.ResourceNotFoundException;
 import com.example.app.repository.LegacyBeneficiaryRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 @Service
+@Transactional
 public class LegacyBeneficiaryService {
 
     private final LegacyBeneficiaryRepository legacyBeneficiaryRepository;
-    private final ValidationService validationService;
 
-    @Autowired
-    public LegacyBeneficiaryService(LegacyBeneficiaryRepository legacyBeneficiaryRepository, ValidationService validationService) {
+    public LegacyBeneficiaryService(LegacyBeneficiaryRepository legacyBeneficiaryRepository) {
         this.legacyBeneficiaryRepository = legacyBeneficiaryRepository;
-        this.validationService = validationService;
     }
 
-    public List<LegacyBeneficiaryDTO> findByAsset(String aapresenta, String vftipoimpu, String cdpresenta, String cdsecubien) {
-        List<LegacyBeneficiary> entities = legacyBeneficiaryRepository.findByAapresentaAndVftipoimuAndCdpresentaAndCdsecubien(aapresenta, vftipoimpu, cdpresenta, cdsecubien);
-        return entities.stream().map(this::toDTO).collect(Collectors.toList());
+    public List<LegacyBeneficiary> findAll() {
+        return legacyBeneficiaryRepository.findAll();
     }
 
-    @Transactional
-    public LegacyBeneficiaryDTO create(LegacyBeneficiaryDTO dto) {
-        LegacyBeneficiary beneficiary = toEntity(dto);
-        validateLegacyBeneficiary(beneficiary);
-
-        BigDecimal currentTotal = legacyBeneficiaryRepository.sumLegacyPercentage(
-                beneficiary.getAapresenta(), beneficiary.getVftipoimpu(), beneficiary.getCdpresenta(),
-                beneficiary.getCdsecubien(), beneficiary.getCdnifcausa(), beneficiary.getCdsubcausa());
-
-        BigDecimal newTotal = (currentTotal != null ? currentTotal : BigDecimal.ZERO)
-                .add(beneficiary.getPclegadosp() != null ? beneficiary.getPclegadosp() : BigDecimal.ZERO);
-        if (newTotal.compareTo(new BigDecimal("100")) > 0) {
-            throw new BusinessValidationException("La suma de los porcentajes legados no puede superar el 100%.");
-        }
-
-        LegacyBeneficiary saved = legacyBeneficiaryRepository.save(beneficiary);
-        return toDTO(saved);
+    public Optional<LegacyBeneficiary> findById(Long id) {
+        return legacyBeneficiaryRepository.findById(id);
     }
 
-    @Transactional
-    public LegacyBeneficiaryDTO update(LegacyBeneficiaryDTO dto) {
-        LegacyBeneficiaryId id = new LegacyBeneficiaryId(
-                dto.getPresentationYear(), dto.getTaxType(), dto.getPresentationCode(),
-                dto.getAssetSequence(), dto.getCausantNif(), dto.getCausantSubcode(),
-                dto.getBeneficiaryNif(), dto.getBeneficiarySubcode());
-        
+    public List<LegacyBeneficiary> findByAsset(String presentationYear, String taxType,
+                                                String presentationCode, String assetSequence) {
+        return legacyBeneficiaryRepository.findByPresentationYearAndTaxTypeAndPresentationCodeAndAssetSequence(
+                presentationYear, taxType, presentationCode, assetSequence);
+    }
+
+    public LegacyBeneficiary create(LegacyBeneficiary beneficiary) {
+        validateBeneficiaryNif(beneficiary.getBeneficiaryNif());
+        validateLegacyPercentage(beneficiary);
+        return legacyBeneficiaryRepository.save(beneficiary);
+    }
+
+    public LegacyBeneficiary update(Long id, LegacyBeneficiary beneficiary) {
         LegacyBeneficiary existing = legacyBeneficiaryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Beneficiario de legado no existente."));
-        
-        existing.setPclegadosp(dto.getLegacyPercentage());
-        existing.setCdtpadqui2(dto.getAcquisitionType());
-        
-        LegacyBeneficiary saved = legacyBeneficiaryRepository.save(existing);
-        return toDTO(saved);
+                .orElseThrow(() -> new IllegalArgumentException("Legacy beneficiary not found with id: " + id));
+
+        validateBeneficiaryNif(beneficiary.getBeneficiaryNif());
+        validateLegacyPercentageForUpdate(beneficiary, existing);
+
+        existing.setBeneficiaryNif(beneficiary.getBeneficiaryNif());
+        existing.setBeneficiarySubcode(beneficiary.getBeneficiarySubcode());
+        existing.setBeneficiaryName(beneficiary.getBeneficiaryName());
+        existing.setLegacyPercentage(beneficiary.getLegacyPercentage());
+        existing.setAcquisitionType(beneficiary.getAcquisitionType());
+        existing.setLegacyIndicator(beneficiary.getLegacyIndicator());
+
+        return legacyBeneficiaryRepository.save(existing);
     }
 
-    @Transactional
-    public void delete(String presentationYear, String taxType, String presentationCode,
-                       String assetSequence, String causantNif, String causantSubcode,
-                       String beneficiaryNif, String beneficiarySubcode) {
-        LegacyBeneficiaryId id = new LegacyBeneficiaryId(
-                presentationYear, taxType, presentationCode, assetSequence,
-                causantNif, causantSubcode, beneficiaryNif, beneficiarySubcode);
+    public void delete(Long id) {
         if (!legacyBeneficiaryRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Beneficiario de legado no existente.");
+            throw new IllegalArgumentException("Legacy beneficiary not found with id: " + id);
         }
         legacyBeneficiaryRepository.deleteById(id);
     }
 
-    private void validateLegacyBeneficiary(LegacyBeneficiary beneficiary) {
-        validationService.validateLegacyPercentage(beneficiary.getPclegadosp());
-        validationService.validateAcquisitionType(beneficiary.getCdtpadqui2());
+    public void deleteByAsset(String presentationYear, String taxType,
+                               String presentationCode, String assetSequence) {
+        legacyBeneficiaryRepository.deleteByPresentationYearAndTaxTypeAndPresentationCodeAndAssetSequence(
+                presentationYear, taxType, presentationCode, assetSequence);
+    }
 
-        if (beneficiary.getCdnifsupas() == null || beneficiary.getCdnifsupas().trim().isEmpty()) {
-            throw new BusinessValidationException("El NIF del beneficiario es obligatorio.");
+    private void validateBeneficiaryNif(String nif) {
+        if (nif == null || nif.isEmpty()) {
+            throw new IllegalArgumentException("Beneficiary NIF is required.");
         }
     }
 
-    private LegacyBeneficiaryDTO toDTO(LegacyBeneficiary entity) {
-        LegacyBeneficiaryDTO dto = new LegacyBeneficiaryDTO();
-        dto.setPresentationYear(entity.getAapresenta());
-        dto.setTaxType(entity.getVftipoimpu());
-        dto.setPresentationCode(entity.getCdpresenta());
-        dto.setAssetSequence(entity.getCdsecubien());
-        dto.setCausantNif(entity.getCdnifcausa());
-        dto.setCausantSubcode(entity.getCdsubcausa());
-        dto.setBeneficiaryNif(entity.getCdnifsupas());
-        dto.setBeneficiarySubcode(entity.getCdsubsupas());
-        dto.setLegacyPercentage(entity.getPclegadosp());
-        dto.setAcquisitionType(entity.getCdtpadqui2());
-        return dto;
+    private void validateLegacyPercentage(LegacyBeneficiary beneficiary) {
+        if (beneficiary.getLegacyPercentage() == null) {
+            throw new IllegalArgumentException("Legacy percentage is required.");
+        }
+        if (beneficiary.getLegacyPercentage().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Legacy percentage must be greater than 0.");
+        }
+        if (beneficiary.getLegacyPercentage().compareTo(new BigDecimal("100")) > 0) {
+            throw new IllegalArgumentException("Legacy percentage cannot exceed 100.");
+        }
+
+        BigDecimal currentTotal = legacyBeneficiaryRepository.sumLegacyPercentageByAsset(
+                beneficiary.getPresentationYear(), beneficiary.getTaxType(),
+                beneficiary.getPresentationCode(), beneficiary.getAssetSequence());
+
+        BigDecimal newTotal = currentTotal.add(beneficiary.getLegacyPercentage());
+        if (newTotal.compareTo(new BigDecimal("100")) > 0) {
+            throw new IllegalArgumentException("Total legacy percentage cannot exceed 100% for this asset.");
+        }
     }
 
-    private LegacyBeneficiary toEntity(LegacyBeneficiaryDTO dto) {
-        LegacyBeneficiary entity = new LegacyBeneficiary();
-        entity.setAapresenta(dto.getPresentationYear());
-        entity.setVftipoimpu(dto.getTaxType());
-        entity.setCdpresenta(dto.getPresentationCode());
-        entity.setCdsecubien(dto.getAssetSequence());
-        entity.setCdnifcausa(dto.getCausantNif());
-        entity.setCdsubcausa(dto.getCausantSubcode());
-        entity.setCdnifsupas(dto.getBeneficiaryNif());
-        entity.setCdsubsupas(dto.getBeneficiarySubcode());
-        entity.setPclegadosp(dto.getLegacyPercentage());
-        entity.setCdtpadqui2(dto.getAcquisitionType());
-        return entity;
+    private void validateLegacyPercentageForUpdate(LegacyBeneficiary newData, LegacyBeneficiary existing) {
+        if (newData.getLegacyPercentage() == null) {
+            throw new IllegalArgumentException("Legacy percentage is required.");
+        }
+        if (newData.getLegacyPercentage().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Legacy percentage must be greater than 0.");
+        }
+        if (newData.getLegacyPercentage().compareTo(new BigDecimal("100")) > 0) {
+            throw new IllegalArgumentException("Legacy percentage cannot exceed 100.");
+        }
+
+        BigDecimal currentTotal = legacyBeneficiaryRepository.sumLegacyPercentageByAsset(
+                existing.getPresentationYear(), existing.getTaxType(),
+                existing.getPresentationCode(), existing.getAssetSequence());
+
+        BigDecimal totalWithoutCurrent = currentTotal.subtract(
+                existing.getLegacyPercentage() != null ? existing.getLegacyPercentage() : BigDecimal.ZERO);
+        BigDecimal newTotal = totalWithoutCurrent.add(newData.getLegacyPercentage());
+
+        if (newTotal.compareTo(new BigDecimal("100")) > 0) {
+            throw new IllegalArgumentException("Total legacy percentage cannot exceed 100% for this asset.");
+        }
     }
 }

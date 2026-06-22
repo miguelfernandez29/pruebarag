@@ -1,132 +1,145 @@
 package com.example.app.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
-import javax.persistence.IdClass;
-import javax.persistence.Column;
-import java.io.Serializable;
+import javax.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "GATA_BIENCUBA")
-@IdClass(AssetDocumentId.class)
-public class BankAccount implements Serializable {
+public class BankAccount {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "AAPRESENTA", length = 4)
-    private String aapresenta;
+    private String presentationYear;
 
-    @Id
     @Column(name = "VFTIPOIMPU", length = 2)
-    private String vftipoimpu;
+    private String taxType;
 
-    @Id
     @Column(name = "CDPRESENTA", length = 14)
-    private String cdpresenta;
+    private String presentationCode;
 
-    @Id
     @Column(name = "CDSECUBIEN", length = 3)
-    private String cdsecubien;
+    private String assetSequence;
 
-    @Column(name = "TLENTIDEPO", length = 50)
-    private String tlentidepo;
+    @Column(name = "TLENTIDEPO", length = 100)
+    private String depositEntity;
 
     @Column(name = "TLDEPOSITO", length = 34)
-    private String tldeposito;
+    private String accountNumber;
 
-    @Column(name = "PTDECLARAD", precision = 15, scale = 2)
-    private BigDecimal ptdeclarad;
-
-    @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
-    private BigDecimal ptcomproba;
+    @Column(name = "CDPOSBIEN2", length = 1)
+    private String positionType;
 
     @Column(name = "PCTITULARI", precision = 5, scale = 2)
-    private BigDecimal pctitulari;
+    private BigDecimal ownershipPercentage;
+
+    @Column(name = "PTDECLARAD", precision = 15, scale = 2)
+    private BigDecimal declaredValue;
+
+    @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
+    private BigDecimal verifiedValue;
 
     @Column(name = "TLOBSERVAC", length = 200)
-    private String tlobservac;
+    private String observations;
 
     public BankAccount() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getTlentidepo() {
-        return tlentidepo;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setTlentidepo(String tlentidepo) {
-        this.tlentidepo = tlentidepo;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getTldeposito() {
-        return tldeposito;
+    public String getDepositEntity() {
+        return depositEntity;
     }
 
-    public void setTldeposito(String tldeposito) {
-        this.tldeposito = tldeposito;
+    public void setDepositEntity(String depositEntity) {
+        this.depositEntity = depositEntity;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public String getAccountNumber() {
+        return accountNumber;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public BigDecimal getPctitulari() {
-        return pctitulari;
+    public BigDecimal getOwnershipPercentage() {
+        return ownershipPercentage;
     }
 
-    public void setPctitulari(BigDecimal pctitulari) {
-        this.pctitulari = pctitulari;
+    public void setOwnershipPercentage(BigDecimal ownershipPercentage) {
+        this.ownershipPercentage = ownershipPercentage;
     }
 
-    public String getTlobservac() {
-        return tlobservac;
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
     }
 
-    public void setTlobservac(String tlobservac) {
-        this.tlobservac = tlobservac;
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
+    }
+
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
+    }
+
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
+    }
+
+    public String getObservations() {
+        return observations;
+    }
+
+    public void setObservations(String observations) {
+        this.observations = observations;
     }
 }

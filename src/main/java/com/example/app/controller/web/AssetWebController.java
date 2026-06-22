@@ -1,11 +1,8 @@
 package com.example.app.controller.web;
 
 import com.example.app.dto.AssetDocumentDTO;
-import com.example.app.entity.AssetDocument;
-import com.example.app.service.AssetService;
+import com.example.app.service.AssetDocumentService;
 import com.example.app.service.ReferenceDataService;
-import com.example.app.exception.BusinessValidationException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,133 +10,137 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Controller
 @RequestMapping("/assets")
 public class AssetWebController {
 
-    private final AssetService assetService;
+    private final AssetDocumentService assetDocumentService;
     private final ReferenceDataService referenceDataService;
 
-    @Autowired
-    public AssetWebController(AssetService assetService, ReferenceDataService referenceDataService) {
-        this.assetService = assetService;
+    public AssetWebController(AssetDocumentService assetDocumentService,
+                              ReferenceDataService referenceDataService) {
+        this.assetDocumentService = assetDocumentService;
         this.referenceDataService = referenceDataService;
     }
 
     @GetMapping
-    public String list(
-            @RequestParam(defaultValue = "2024") String aapresenta,
-            @RequestParam(defaultValue = "01") String vftipoimpu,
-            @RequestParam(defaultValue = "00000000000001") String cdpresenta,
-            Model model) {
-        List<AssetDocument> assets = assetService.findAllByDeclaration(aapresenta, vftipoimpu, cdpresenta);
+    public String listAssets(Model model) {
+        List<AssetDocumentDTO> assets = assetDocumentService.findAllAssets();
         model.addAttribute("assets", assets);
-        model.addAttribute("aapresenta", aapresenta);
-        model.addAttribute("vftipoimpu", vftipoimpu);
-        model.addAttribute("cdpresenta", cdpresenta);
-        model.addAttribute("natureTypes", referenceDataService.getNatureTypes());
+        model.addAttribute("title", "Asset List");
         return "assets/list";
     }
 
     @GetMapping("/new")
-    public String newAsset(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            Model model) {
-        AssetDocumentDTO dto = new AssetDocumentDTO();
-        dto.setAapresenta(aapresenta);
-        dto.setVftipoimpu(vftipoimpu);
-        dto.setCdpresenta(cdpresenta);
-        dto.setCdsecubien(assetService.generateNextSequence(aapresenta, vftipoimpu, cdpresenta));
-
-        model.addAttribute("asset", dto);
-        model.addAttribute("natureTypes", referenceDataService.getNatureTypes());
+    public String showCreateForm(Model model) {
+        AssetDocumentDTO asset = new AssetDocumentDTO();
+        asset.setTransmissionPercentage(new BigDecimal("100"));
+        model.addAttribute("asset", asset);
+        model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
         model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
-        model.addAttribute("isNew", true);
+        model.addAttribute("title", "New Asset");
+        model.addAttribute("action", "create");
         return "assets/form";
     }
 
-    @PostMapping("/save")
-    public String save(
-            @Valid @ModelAttribute("asset") AssetDocumentDTO dto,
-            BindingResult result,
-            Model model,
-            RedirectAttributes redirectAttributes) {
+    @PostMapping("/create")
+    public String createAsset(@Valid @ModelAttribute("asset") AssetDocumentDTO asset,
+                              BindingResult result,
+                              Model model,
+                              RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
-            model.addAttribute("natureTypes", referenceDataService.getNatureTypes());
+            model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
             model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
-            model.addAttribute("isNew", dto.getCdsecubien() == null);
+            model.addAttribute("title", "New Asset");
+            model.addAttribute("action", "create");
             return "assets/form";
         }
 
         try {
-            if (dto.getCdsecubien() == null || dto.getCdsecubien().trim().isEmpty()) {
-                assetService.create(dto);
-                redirectAttributes.addFlashAttribute("successMessage", "Bien creado correctamente.");
-            } else {
-                assetService.update(dto);
-                redirectAttributes.addFlashAttribute("successMessage", "Bien actualizado correctamente.");
-            }
-        } catch (BusinessValidationException e) {
+            assetDocumentService.createAsset(asset);
+            redirectAttributes.addFlashAttribute("successMessage", "Asset created successfully");
+            return "redirect:/assets";
+        } catch (Exception e) {
             model.addAttribute("errorMessage", e.getMessage());
-            model.addAttribute("natureTypes", referenceDataService.getNatureTypes());
+            model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
             model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
-            model.addAttribute("isNew", dto.getCdsecubien() == null);
+            model.addAttribute("title", "New Asset");
+            model.addAttribute("action", "create");
             return "assets/form";
         }
-
-        return "redirect:/assets?aapresenta=" + dto.getAapresenta() +
-                "&vftipoimpu=" + dto.getVftipoimpu() +
-                "&cdpresenta=" + dto.getCdpresenta();
     }
 
-    @GetMapping("/edit/{cdsecubien}")
-    public String edit(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            @PathVariable String cdsecubien,
-            Model model) {
-        AssetDocument asset = assetService.findById(aapresenta, vftipoimpu, cdpresenta, cdsecubien)
-                .orElseThrow(() -> new RuntimeException("Bien no encontrado"));
-
-        AssetDocumentDTO dto = new AssetDocumentDTO();
-        dto.setAapresenta(asset.getAapresenta());
-        dto.setVftipoimpu(asset.getVftipoimpu());
-        dto.setCdpresenta(asset.getCdpresenta());
-        dto.setCdsecubien(asset.getCdsecubien());
-        dto.setCdnatbien2(asset.getCdnatbien2());
-        dto.setCdsecuacem(asset.getCdsecuacem());
-        dto.setFccomproba(asset.getFccomproba());
-        dto.setIdcomproba(asset.getIdcomproba());
-        dto.setPtdeclarad(asset.getPtdeclarad());
-        dto.setPtcomproba(asset.getPtcomproba());
-
-        model.addAttribute("asset", dto);
-        model.addAttribute("natureTypes", referenceDataService.getNatureTypes());
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        AssetDocumentDTO asset = assetDocumentService.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Asset not found: " + id));
+        model.addAttribute("asset", asset);
+        model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
         model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
-        model.addAttribute("isNew", false);
+        model.addAttribute("title", "Edit Asset");
+        model.addAttribute("action", "update");
         return "assets/form";
     }
 
-    @PostMapping("/delete/{cdsecubien}")
-    public String delete(
-            @RequestParam String aapresenta,
-            @RequestParam String vftipoimpu,
-            @RequestParam String cdpresenta,
-            @PathVariable String cdsecubien,
-            RedirectAttributes redirectAttributes) {
-        try {
-            assetService.delete(aapresenta, vftipoimpu, cdpresenta, cdsecubien);
-            redirectAttributes.addFlashAttribute("successMessage", "Bien eliminado correctamente.");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Error al eliminar: " + e.getMessage());
+    @PostMapping("/update/{id}")
+    public String updateAsset(@PathVariable Long id,
+                              @Valid @ModelAttribute("asset") AssetDocumentDTO asset,
+                              BindingResult result,
+                              Model model,
+                              RedirectAttributes redirectAttributes) {
+        if (result.hasErrors()) {
+            model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
+            model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
+            model.addAttribute("title", "Edit Asset");
+            model.addAttribute("action", "update");
+            return "assets/form";
         }
-        return "redirect:/assets?aapresenta=" + aapresenta +
-                "&vftipoimpu=" + vftipoimpu +
-                "&cdpresenta=" + cdpresenta;
+
+        try {
+            assetDocumentService.updateAsset(id, asset);
+            redirectAttributes.addFlashAttribute("successMessage", "Asset updated successfully");
+            return "redirect:/assets";
+        } catch (Exception e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            model.addAttribute("assetNatures", referenceDataService.getAssetNatures());
+            model.addAttribute("positionTypes", referenceDataService.getPositionTypes());
+            model.addAttribute("title", "Edit Asset");
+            model.addAttribute("action", "update");
+            return "assets/form";
+        }
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteAsset(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            assetDocumentService.deleteAsset(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Asset deleted successfully");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/assets";
+    }
+
+    @GetMapping("/view/{id}")
+    public String viewAsset(@PathVariable Long id, Model model) {
+        AssetDocumentDTO asset = assetDocumentService.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Asset not found: " + id));
+        model.addAttribute("asset", asset);
+        model.addAttribute("title", "Asset Details");
+        return "assets/view";
+    }
+
+    @PostMapping("/conform/{id}")
+    public String conformAsset(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            assetDocumentService.markAsConformed(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Asset marked as conformed");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/assets";
     }
 }

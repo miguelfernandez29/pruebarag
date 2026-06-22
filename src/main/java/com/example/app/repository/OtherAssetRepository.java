@@ -1,14 +1,18 @@
 package com.example.app.repository;
 
 import com.example.app.entity.OtherAsset;
-import com.example.app.entity.AssetDocumentId;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface OtherAssetRepository extends JpaRepository<OtherAsset, AssetDocumentId> {
+public interface OtherAssetRepository extends JpaRepository<OtherAsset, Long> {
 
-    List<OtherAsset> findByAapresentaAndVftipoimpuAndCdpresenta(String aapresenta, String vftipoimpu, String cdpresenta);
+    Optional<OtherAsset> findByPresentationYearAndTaxTypeAndPresentationCodeAndAssetSequence(
+            String presentationYear, String taxType, String presentationCode, String assetSequence);
+
+    List<OtherAsset> findByPresentationYearAndTaxTypeAndPresentationCode(
+            String presentationYear, String taxType, String presentationCode);
 }

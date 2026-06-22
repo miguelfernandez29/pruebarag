@@ -1,143 +1,167 @@
 package com.example.app.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
-import javax.persistence.IdClass;
-import javax.persistence.Column;
-import java.io.Serializable;
+import javax.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "GATA_BIENVANO")
-@IdClass(AssetDocumentId.class)
-public class UnlistedSecurities implements Serializable {
+public class UnlistedSecurities {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @Column(name = "AAPRESENTA", length = 4)
-    private String aapresenta;
+    private String presentationYear;
 
-    @Id
     @Column(name = "VFTIPOIMPU", length = 2)
-    private String vftipoimpu;
+    private String taxType;
 
-    @Id
     @Column(name = "CDPRESENTA", length = 14)
-    private String cdpresenta;
+    private String presentationCode;
 
-    @Id
     @Column(name = "CDSECUBIEN", length = 3)
-    private String cdsecubien;
+    private String assetSequence;
 
-    @Column(name = "TLCIFEMPRE", length = 9)
-    private String tlcifempre;
+    @Column(name = "CDNIFSOCIED", length = 9)
+    private String companyCif;
 
-    @Column(name = "DSBIENVANO", length = 100)
-    private String dsbienvano;
+    @Column(name = "TLDESCRIPC", length = 200)
+    private String description;
 
-    @Column(name = "PTVTEORICO", precision = 15, scale = 2)
-    private BigDecimal ptvteorico;
+    @Column(name = "PTVALTEORI", precision = 15, scale = 4)
+    private BigDecimal theoreticalValue;
 
     @Column(name = "NMUNIDADES")
-    private Integer nmunidades;
+    private Integer units;
+
+    @Column(name = "CDPOSBIEN2", length = 1)
+    private String positionType;
+
+    @Column(name = "PCTITULARI", precision = 5, scale = 2)
+    private BigDecimal ownershipPercentage;
 
     @Column(name = "PTDECLARAD", precision = 15, scale = 2)
-    private BigDecimal ptdeclarad;
+    private BigDecimal declaredValue;
 
     @Column(name = "PTCOMPROBA", precision = 15, scale = 2)
-    private BigDecimal ptcomproba;
+    private BigDecimal verifiedValue;
 
     @Column(name = "TLOBSERVAC", length = 200)
-    private String tlobservac;
+    private String observations;
 
     public UnlistedSecurities() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getTlcifempre() {
-        return tlcifempre;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setTlcifempre(String tlcifempre) {
-        this.tlcifempre = tlcifempre;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getDsbienvano() {
-        return dsbienvano;
+    public String getCompanyCif() {
+        return companyCif;
     }
 
-    public void setDsbienvano(String dsbienvano) {
-        this.dsbienvano = dsbienvano;
+    public void setCompanyCif(String companyCif) {
+        this.companyCif = companyCif;
     }
 
-    public BigDecimal getPtvteorico() {
-        return ptvteorico;
+    public String getDescription() {
+        return description;
     }
 
-    public void setPtvteorico(BigDecimal ptvteorico) {
-        this.ptvteorico = ptvteorico;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public Integer getNmunidades() {
-        return nmunidades;
+    public BigDecimal getTheoreticalValue() {
+        return theoreticalValue;
     }
 
-    public void setNmunidades(Integer nmunidades) {
-        this.nmunidades = nmunidades;
+    public void setTheoreticalValue(BigDecimal theoreticalValue) {
+        this.theoreticalValue = theoreticalValue;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public Integer getUnits() {
+        return units;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setUnits(Integer units) {
+        this.units = units;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public String getTlobservac() {
-        return tlobservac;
+    public BigDecimal getOwnershipPercentage() {
+        return ownershipPercentage;
     }
 
-    public void setTlobservac(String tlobservac) {
-        this.tlobservac = tlobservac;
+    public void setOwnershipPercentage(BigDecimal ownershipPercentage) {
+        this.ownershipPercentage = ownershipPercentage;
+    }
+
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
+    }
+
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
+    }
+
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
+    }
+
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
+    }
+
+    public String getObservations() {
+        return observations;
+    }
+
+    public void setObservations(String observations) {
+        this.observations = observations;
     }
 }

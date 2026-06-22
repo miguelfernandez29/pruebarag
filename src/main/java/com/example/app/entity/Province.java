@@ -1,16 +1,19 @@
 package com.example.app.entity;
 
+import javax.persistence.*;
+
+@Entity
+@Table(name = "SUCA_PROVINCIA")
 public class Province {
 
+    @Id
+    @Column(name = "CDPROVINCI", length = 2)
     private String code;
-    private String name;
+
+    @Column(name = "DSPROVINCI", length = 50)
+    private String description;
 
     public Province() {
-    }
-
-    public Province(String code, String name) {
-        this.code = code;
-        this.name = name;
     }
 
     public String getCode() {
@@ -21,11 +24,11 @@ public class Province {
         this.code = code;
     }
 
-    public String getName() {
-        return name;
+    public String getDescription() {
+        return description;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

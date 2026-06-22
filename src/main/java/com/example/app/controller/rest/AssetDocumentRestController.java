@@ -23,59 +23,71 @@ public class AssetDocumentRestController {
     }
 
     @GetMapping
-    @Operation(summary = "Get assets by declaration")
-    public ResponseEntity<List<AssetDocumentDTO>> getAssetsByDeclaration(
-            @RequestParam String presentationYear,
-            @RequestParam String taxType,
-            @RequestParam String presentationCode) {
-        List<AssetDocumentDTO> assets = assetDocumentService.findByDeclaration(
-                presentationYear, taxType, presentationCode);
-        return ResponseEntity.ok(assets);
+    @Operation(summary = "Get all assets")
+    public ResponseEntity<List<AssetDocumentDTO>> getAllAssets() {
+        return ResponseEntity.ok(assetDocumentService.findAllAssets());
     }
 
-    @GetMapping("/{presentationYear}/{taxType}/{presentationCode}/{assetSequence}")
+    @GetMapping("/{id}")
     @Operation(summary = "Get asset by ID")
-    public ResponseEntity<AssetDocumentDTO> getAssetById(
-            @PathVariable String presentationYear,
-            @PathVariable String taxType,
-            @PathVariable String presentationCode,
-            @PathVariable String assetSequence) {
-        return assetDocumentService.findById(presentationYear, taxType, presentationCode, assetSequence)
+    public ResponseEntity<AssetDocumentDTO> getAssetById(@PathVariable Long id) {
+        return assetDocumentService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/declaration/{year}/{taxType}/{code}")
+    @Operation(summary = "Get assets by declaration")
+    public ResponseEntity<List<AssetDocumentDTO>> getAssetsByDeclaration(
+            @PathVariable String year,
+            @PathVariable String taxType,
+            @PathVariable String code) {
+        return ResponseEntity.ok(assetDocumentService.findAssetsByDeclaration(year, taxType, code));
+    }
+
+    @GetMapping("/next-sequence/{year}/{taxType}/{code}")
+    @Operation(summary = "Get next asset sequence number")
+    public ResponseEntity<String> getNextSequence(
+            @PathVariable String year,
+            @PathVariable String taxType,
+            @PathVariable String code) {
+        return ResponseEntity.ok(assetDocumentService.generateNextAssetSequence(year, taxType, code));
     }
 
     @PostMapping
     @Operation(summary = "Create new asset")
     public ResponseEntity<AssetDocumentDTO> createAsset(@Valid @RequestBody AssetDocumentDTO dto) {
-        AssetDocumentDTO created = assetDocumentService.create(dto);
+        AssetDocumentDTO created = assetDocumentService.createAsset(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @PutMapping("/{presentationYear}/{taxType}/{presentationCode}/{assetSequence}")
+    @PutMapping("/{id}")
     @Operation(summary = "Update asset")
     public ResponseEntity<AssetDocumentDTO> updateAsset(
-            @PathVariable String presentationYear,
-            @PathVariable String taxType,
-            @PathVariable String presentationCode,
-            @PathVariable String assetSequence,
+            @PathVariable Long id,
             @Valid @RequestBody AssetDocumentDTO dto) {
-        dto.setPresentationYear(presentationYear);
-        dto.setTaxType(taxType);
-        dto.setPresentationCode(presentationCode);
-        dto.setAssetSequence(assetSequence);
-        AssetDocumentDTO updated = assetDocumentService.update(dto);
+        AssetDocumentDTO updated = assetDocumentService.updateAsset(id, dto);
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/{presentationYear}/{taxType}/{presentationCode}/{assetSequence}")
+    @DeleteMapping("/{id}")
     @Operation(summary = "Delete asset")
-    public ResponseEntity<Void> deleteAsset(
-            @PathVariable String presentationYear,
-            @PathVariable String taxType,
-            @PathVariable String presentationCode,
-            @PathVariable String assetSequence) {
-        assetDocumentService.delete(presentationYear, taxType, presentationCode, assetSequence);
+    public ResponseEntity<Void> deleteAsset(@PathVariable Long id) {
+        assetDocumentService.deleteAsset(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/conform")
+    @Operation(summary = "Mark asset as conformed")
+    public ResponseEntity<AssetDocumentDTO> markAsConformed(@PathVariable Long id) {
+        AssetDocumentDTO updated = assetDocumentService.markAsConformed(id);
+        return ResponseEntity.ok(updated);
+    }
+
+    @PostMapping("/{id}/unconform")
+    @Operation(summary = "Unmark asset conformity")
+    public ResponseEntity<AssetDocumentDTO> unmarkConformed(@PathVariable Long id) {
+        AssetDocumentDTO updated = assetDocumentService.unmarkConformed(id);
+        return ResponseEntity.ok(updated);
     }
 }

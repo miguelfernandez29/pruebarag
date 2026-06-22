@@ -9,13 +9,13 @@ public class HomeController {
 
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("title", "GTLIA20900 - Gestión de Bienes");
+        model.addAttribute("title", "GTLIA20900 - Asset Management System");
         return "index";
     }
 
     @GetMapping("/menu")
     public String menu(Model model) {
-        model.addAttribute("title", "Menú Principal");
+        model.addAttribute("title", "Main Menu");
         return "menu";
     }
 }

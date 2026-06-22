@@ -1,486 +1,459 @@
 package com.example.app.dto;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
-import javax.validation.constraints.Positive;
-import javax.validation.constraints.Max;
-import javax.validation.constraints.Min;
+import javax.validation.constraints.*;
 import java.math.BigDecimal;
 
 public class UrbanPropertyDTO {
 
-    @NotBlank(message = "Año de presentación es obligatorio")
-    @Size(max = 4)
-    private String aapresenta;
+    private Long id;
 
-    @NotBlank(message = "Tipo de impuesto es obligatorio")
-    @Size(max = 2)
-    private String vftipoimpu;
+    @NotBlank(message = "Presentation year is required")
+    private String presentationYear;
 
-    @NotBlank(message = "Código de presentación es obligatorio")
-    @Size(max = 14)
-    private String cdpresenta;
+    @NotBlank(message = "Tax type is required")
+    private String taxType;
 
-    @Size(max = 3)
-    private String cdsecubien;
+    @NotBlank(message = "Presentation code is required")
+    private String presentationCode;
 
-    @NotBlank(message = "Provincia es obligatoria")
-    @Size(max = 2)
-    private String cdprovinci;
+    private String assetSequence;
 
-    @Size(max = 3)
-    private String cdmunicipi;
+    @NotBlank(message = "Province code is required")
+    @Size(min = 2, max = 2, message = "Province code must be 2 characters")
+    private String provinceCode;
 
-    @Size(max = 3)
-    private String cdpais;
+    private String provinceDescription;
 
-    @Size(max = 20)
-    private String tlrefecata;
+    @NotBlank(message = "Municipality code is required")
+    @Size(min = 3, max = 3, message = "Municipality code must be 3 characters")
+    private String municipalityCode;
 
-    @Size(max = 2)
-    private String cdtipobien;
+    private String municipalityDescription;
 
-    @Size(max = 2)
-    private String cdtipoviap;
+    @Size(max = 2, message = "Street type code must be at most 2 characters")
+    private String streetTypeCode;
 
-    @Size(max = 50)
-    private String tlnombviap;
+    @Size(max = 50, message = "Street name must be at most 50 characters")
+    private String streetName;
 
-    @Size(max = 5)
-    private String tlnumeviap;
+    @Size(max = 5, message = "Street number must be at most 5 characters")
+    private String streetNumber;
 
-    @Size(max = 5)
-    private String tlcodipost;
+    @Size(max = 5, message = "Postal code must be at most 5 characters")
+    private String postalCode;
 
-    @Size(max = 2)
-    private String tlescalera;
+    private String countryCode;
 
-    @Size(max = 3)
-    private String tlpiso;
+    @Size(max = 20, message = "Cadastral reference must be at most 20 characters")
+    private String cadastralReference;
 
-    @Size(max = 3)
-    private String tlpuerta;
+    @NotBlank(message = "Property type is required")
+    @Size(max = 2, message = "Property type must be at most 2 characters")
+    private String propertyType;
 
-    @Size(max = 1)
-    private String vfduplicad;
+    private String propertyTypeDescription;
 
-    @Min(value = 1500, message = "El año de construcción debe ser mayor a 1500")
-    private Integer aaconstruc;
+    @Pattern(regexp = "[PG]?", message = "Position type must be P or G")
+    private String positionType;
 
-    @Size(max = 3)
-    private String cdsituaci1;
+    @DecimalMin(value = "0.01", message = "Transmission percentage must be greater than 0")
+    @DecimalMax(value = "100.00", message = "Transmission percentage cannot exceed 100")
+    private BigDecimal transmissionPercentage;
 
-    @Size(max = 2)
-    private String cdsituaci2;
+    @Min(value = 1, message = "Units must be at least 1")
+    private Integer units;
 
-    @Size(max = 1)
-    private String itarrendam;
+    @DecimalMin(value = "0.00", message = "Surface area cannot be negative")
+    private BigDecimal surfaceArea;
 
-    private Integer aacontarre;
+    @Min(value = 1500, message = "Construction year must be at least 1500")
+    private Integer constructionYear;
 
-    @Size(max = 1)
-    private String itprotofic;
+    private String situationCode;
+    private String situationDescription;
 
-    @Size(max = 1)
-    private String itdescalif;
+    @Pattern(regexp = "[SN]?", message = "Rental indicator must be S or N")
+    private String rentalIndicator;
 
-    @Size(max = 1)
-    private String itvivihabi;
+    private Integer rentalContractYear;
 
-    private BigDecimal ptvivihabi;
+    @Pattern(regexp = "[SN]?", message = "Official protection indicator must be S or N")
+    private String officialProtectionIndicator;
 
-    private Integer nmunidades;
+    @Pattern(regexp = "[SN]?", message = "Disqualification indicator must be S or N")
+    private String disqualificationIndicator;
 
-    private BigDecimal nmsuperfic;
+    @DecimalMin(value = "0.00", message = "Max sale price cannot be negative")
+    private BigDecimal maxSalePrice;
 
-    private BigDecimal ptmaxventa;
+    @NotNull(message = "Declared value is required")
+    @DecimalMin(value = "0.01", message = "Declared value must be greater than 0")
+    private BigDecimal declaredValue;
 
-    private BigDecimal ptdeclarad;
+    @DecimalMin(value = "0.00", message = "Verified value cannot be negative")
+    private BigDecimal verifiedValue;
 
-    private BigDecimal ptcomproba;
+    @Pattern(regexp = "[SN]?", message = "Habitual residence indicator must be S or N")
+    private String habitualResidenceIndicator;
 
-    @Min(value = 0, message = "El porcentaje de transmisión no puede ser negativo")
-    @Max(value = 100, message = "El porcentaje de transmisión no puede superar 100")
-    private BigDecimal pctransmis;
+    @DecimalMin(value = "0.00", message = "Habitual residence value cannot be negative")
+    private BigDecimal habitualResidenceValue;
 
-    @Size(max = 1)
-    private String cdposbien2;
-
-    @Size(max = 1)
-    private String itvalorref;
-
-    @Size(max = 1)
-    private String itvrvalido;
-
-    @Size(max = 1)
-    private String itvalbdbi;
-
-    private BigDecimal ptvalorref;
-
-    @Size(max = 3)
-    private String cdzonaurba;
-
-    @Size(max = 200)
-    private String tlobservac;
-
-    private String dsprovinci;
-    private String dsmunicipi;
-    private String dstipobien;
-    private String dssituaci2;
-    private String dspais;
+    private String urbanZoneCode;
+    private String duplicateIndicator;
+    private String stairway;
+    private String floor;
+    private String door;
+    private String observations;
+    private BigDecimal referenceValue;
+    private String hasReferenceValue;
+    private String referenceValueValid;
+    private BigDecimal transmissionValue;
 
     public UrbanPropertyDTO() {
     }
 
-    public String getAapresenta() {
-        return aapresenta;
+    public Long getId() {
+        return id;
     }
 
-    public void setAapresenta(String aapresenta) {
-        this.aapresenta = aapresenta;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getVftipoimpu() {
-        return vftipoimpu;
+    public String getPresentationYear() {
+        return presentationYear;
     }
 
-    public void setVftipoimpu(String vftipoimpu) {
-        this.vftipoimpu = vftipoimpu;
+    public void setPresentationYear(String presentationYear) {
+        this.presentationYear = presentationYear;
     }
 
-    public String getCdpresenta() {
-        return cdpresenta;
+    public String getTaxType() {
+        return taxType;
     }
 
-    public void setCdpresenta(String cdpresenta) {
-        this.cdpresenta = cdpresenta;
+    public void setTaxType(String taxType) {
+        this.taxType = taxType;
     }
 
-    public String getCdsecubien() {
-        return cdsecubien;
+    public String getPresentationCode() {
+        return presentationCode;
     }
 
-    public void setCdsecubien(String cdsecubien) {
-        this.cdsecubien = cdsecubien;
+    public void setPresentationCode(String presentationCode) {
+        this.presentationCode = presentationCode;
     }
 
-    public String getCdprovinci() {
-        return cdprovinci;
+    public String getAssetSequence() {
+        return assetSequence;
     }
 
-    public void setCdprovinci(String cdprovinci) {
-        this.cdprovinci = cdprovinci;
+    public void setAssetSequence(String assetSequence) {
+        this.assetSequence = assetSequence;
     }
 
-    public String getCdmunicipi() {
-        return cdmunicipi;
+    public String getProvinceCode() {
+        return provinceCode;
     }
 
-    public void setCdmunicipi(String cdmunicipi) {
-        this.cdmunicipi = cdmunicipi;
+    public void setProvinceCode(String provinceCode) {
+        this.provinceCode = provinceCode;
     }
 
-    public String getCdpais() {
-        return cdpais;
+    public String getProvinceDescription() {
+        return provinceDescription;
     }
 
-    public void setCdpais(String cdpais) {
-        this.cdpais = cdpais;
+    public void setProvinceDescription(String provinceDescription) {
+        this.provinceDescription = provinceDescription;
     }
 
-    public String getTlrefecata() {
-        return tlrefecata;
+    public String getMunicipalityCode() {
+        return municipalityCode;
     }
 
-    public void setTlrefecata(String tlrefecata) {
-        this.tlrefecata = tlrefecata;
+    public void setMunicipalityCode(String municipalityCode) {
+        this.municipalityCode = municipalityCode;
     }
 
-    public String getCdtipobien() {
-        return cdtipobien;
+    public String getMunicipalityDescription() {
+        return municipalityDescription;
     }
 
-    public void setCdtipobien(String cdtipobien) {
-        this.cdtipobien = cdtipobien;
+    public void setMunicipalityDescription(String municipalityDescription) {
+        this.municipalityDescription = municipalityDescription;
     }
 
-    public String getCdtipoviap() {
-        return cdtipoviap;
+    public String getStreetTypeCode() {
+        return streetTypeCode;
     }
 
-    public void setCdtipoviap(String cdtipoviap) {
-        this.cdtipoviap = cdtipoviap;
+    public void setStreetTypeCode(String streetTypeCode) {
+        this.streetTypeCode = streetTypeCode;
     }
 
-    public String getTlnombviap() {
-        return tlnombviap;
+    public String getStreetName() {
+        return streetName;
     }
 
-    public void setTlnombviap(String tlnombviap) {
-        this.tlnombviap = tlnombviap;
+    public void setStreetName(String streetName) {
+        this.streetName = streetName;
     }
 
-    public String getTlnumeviap() {
-        return tlnumeviap;
+    public String getStreetNumber() {
+        return streetNumber;
     }
 
-    public void setTlnumeviap(String tlnumeviap) {
-        this.tlnumeviap = tlnumeviap;
+    public void setStreetNumber(String streetNumber) {
+        this.streetNumber = streetNumber;
     }
 
-    public String getTlcodipost() {
-        return tlcodipost;
+    public String getPostalCode() {
+        return postalCode;
     }
 
-    public void setTlcodipost(String tlcodipost) {
-        this.tlcodipost = tlcodipost;
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
     }
 
-    public String getTlescalera() {
-        return tlescalera;
+    public String getCountryCode() {
+        return countryCode;
     }
 
-    public void setTlescalera(String tlescalera) {
-        this.tlescalera = tlescalera;
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
     }
 
-    public String getTlpiso() {
-        return tlpiso;
+    public String getCadastralReference() {
+        return cadastralReference;
     }
 
-    public void setTlpiso(String tlpiso) {
-        this.tlpiso = tlpiso;
+    public void setCadastralReference(String cadastralReference) {
+        this.cadastralReference = cadastralReference;
     }
 
-    public String getTlpuerta() {
-        return tlpuerta;
+    public String getPropertyType() {
+        return propertyType;
     }
 
-    public void setTlpuerta(String tlpuerta) {
-        this.tlpuerta = tlpuerta;
+    public void setPropertyType(String propertyType) {
+        this.propertyType = propertyType;
     }
 
-    public String getVfduplicad() {
-        return vfduplicad;
+    public String getPropertyTypeDescription() {
+        return propertyTypeDescription;
     }
 
-    public void setVfduplicad(String vfduplicad) {
-        this.vfduplicad = vfduplicad;
+    public void setPropertyTypeDescription(String propertyTypeDescription) {
+        this.propertyTypeDescription = propertyTypeDescription;
     }
 
-    public Integer getAaconstruc() {
-        return aaconstruc;
+    public String getPositionType() {
+        return positionType;
     }
 
-    public void setAaconstruc(Integer aaconstruc) {
-        this.aaconstruc = aaconstruc;
+    public void setPositionType(String positionType) {
+        this.positionType = positionType;
     }
 
-    public String getCdsituaci1() {
-        return cdsituaci1;
+    public BigDecimal getTransmissionPercentage() {
+        return transmissionPercentage;
     }
 
-    public void setCdsituaci1(String cdsituaci1) {
-        this.cdsituaci1 = cdsituaci1;
+    public void setTransmissionPercentage(BigDecimal transmissionPercentage) {
+        this.transmissionPercentage = transmissionPercentage;
     }
 
-    public String getCdsituaci2() {
-        return cdsituaci2;
+    public Integer getUnits() {
+        return units;
     }
 
-    public void setCdsituaci2(String cdsituaci2) {
-        this.cdsituaci2 = cdsituaci2;
+    public void setUnits(Integer units) {
+        this.units = units;
     }
 
-    public String getItarrendam() {
-        return itarrendam;
+    public BigDecimal getSurfaceArea() {
+        return surfaceArea;
     }
 
-    public void setItarrendam(String itarrendam) {
-        this.itarrendam = itarrendam;
+    public void setSurfaceArea(BigDecimal surfaceArea) {
+        this.surfaceArea = surfaceArea;
     }
 
-    public Integer getAacontarre() {
-        return aacontarre;
+    public Integer getConstructionYear() {
+        return constructionYear;
     }
 
-    public void setAacontarre(Integer aacontarre) {
-        this.aacontarre = aacontarre;
+    public void setConstructionYear(Integer constructionYear) {
+        this.constructionYear = constructionYear;
     }
 
-    public String getItprotofic() {
-        return itprotofic;
+    public String getSituationCode() {
+        return situationCode;
     }
 
-    public void setItprotofic(String itprotofic) {
-        this.itprotofic = itprotofic;
+    public void setSituationCode(String situationCode) {
+        this.situationCode = situationCode;
     }
 
-    public String getItdescalif() {
-        return itdescalif;
+    public String getSituationDescription() {
+        return situationDescription;
     }
 
-    public void setItdescalif(String itdescalif) {
-        this.itdescalif = itdescalif;
+    public void setSituationDescription(String situationDescription) {
+        this.situationDescription = situationDescription;
     }
 
-    public String getItvivihabi() {
-        return itvivihabi;
+    public String getRentalIndicator() {
+        return rentalIndicator;
     }
 
-    public void setItvivihabi(String itvivihabi) {
-        this.itvivihabi = itvivihabi;
+    public void setRentalIndicator(String rentalIndicator) {
+        this.rentalIndicator = rentalIndicator;
     }
 
-    public BigDecimal getPtvivihabi() {
-        return ptvivihabi;
+    public Integer getRentalContractYear() {
+        return rentalContractYear;
     }
 
-    public void setPtvivihabi(BigDecimal ptvivihabi) {
-        this.ptvivihabi = ptvivihabi;
+    public void setRentalContractYear(Integer rentalContractYear) {
+        this.rentalContractYear = rentalContractYear;
     }
 
-    public Integer getNmunidades() {
-        return nmunidades;
+    public String getOfficialProtectionIndicator() {
+        return officialProtectionIndicator;
     }
 
-    public void setNmunidades(Integer nmunidades) {
-        this.nmunidades = nmunidades;
+    public void setOfficialProtectionIndicator(String officialProtectionIndicator) {
+        this.officialProtectionIndicator = officialProtectionIndicator;
     }
 
-    public BigDecimal getNmsuperfic() {
-        return nmsuperfic;
+    public String getDisqualificationIndicator() {
+        return disqualificationIndicator;
     }
 
-    public void setNmsuperfic(BigDecimal nmsuperfic) {
-        this.nmsuperfic = nmsuperfic;
+    public void setDisqualificationIndicator(String disqualificationIndicator) {
+        this.disqualificationIndicator = disqualificationIndicator;
     }
 
-    public BigDecimal getPtmaxventa() {
-        return ptmaxventa;
+    public BigDecimal getMaxSalePrice() {
+        return maxSalePrice;
     }
 
-    public void setPtmaxventa(BigDecimal ptmaxventa) {
-        this.ptmaxventa = ptmaxventa;
+    public void setMaxSalePrice(BigDecimal maxSalePrice) {
+        this.maxSalePrice = maxSalePrice;
     }
 
-    public BigDecimal getPtdeclarad() {
-        return ptdeclarad;
+    public BigDecimal getDeclaredValue() {
+        return declaredValue;
     }
 
-    public void setPtdeclarad(BigDecimal ptdeclarad) {
-        this.ptdeclarad = ptdeclarad;
+    public void setDeclaredValue(BigDecimal declaredValue) {
+        this.declaredValue = declaredValue;
     }
 
-    public BigDecimal getPtcomproba() {
-        return ptcomproba;
+    public BigDecimal getVerifiedValue() {
+        return verifiedValue;
     }
 
-    public void setPtcomproba(BigDecimal ptcomproba) {
-        this.ptcomproba = ptcomproba;
+    public void setVerifiedValue(BigDecimal verifiedValue) {
+        this.verifiedValue = verifiedValue;
     }
 
-    public BigDecimal getPctransmis() {
-        return pctransmis;
+    public String getHabitualResidenceIndicator() {
+        return habitualResidenceIndicator;
     }
 
-    public void setPctransmis(BigDecimal pctransmis) {
-        this.pctransmis = pctransmis;
+    public void setHabitualResidenceIndicator(String habitualResidenceIndicator) {
+        this.habitualResidenceIndicator = habitualResidenceIndicator;
     }
 
-    public String getCdposbien2() {
-        return cdposbien2;
+    public BigDecimal getHabitualResidenceValue() {
+        return habitualResidenceValue;
     }
 
-    public void setCdposbien2(String cdposbien2) {
-        this.cdposbien2 = cdposbien2;
+    public void setHabitualResidenceValue(BigDecimal habitualResidenceValue) {
+        this.habitualResidenceValue = habitualResidenceValue;
     }
 
-    public String getItvalorref() {
-        return itvalorref;
+    public String getUrbanZoneCode() {
+        return urbanZoneCode;
     }
 
-    public void setItvalorref(String itvalorref) {
-        this.itvalorref = itvalorref;
+    public void setUrbanZoneCode(String urbanZoneCode) {
+        this.urbanZoneCode = urbanZoneCode;
     }
 
-    public String getItvrvalido() {
-        return itvrvalido;
+    public String getDuplicateIndicator() {
+        return duplicateIndicator;
     }
 
-    public void setItvrvalido(String itvrvalido) {
-        this.itvrvalido = itvrvalido;
+    public void setDuplicateIndicator(String duplicateIndicator) {
+        this.duplicateIndicator = duplicateIndicator;
     }
 
-    public String getItvalbdbi() {
-        return itvalbdbi;
+    public String getStairway() {
+        return stairway;
     }
 
-    public void setItvalbdbi(String itvalbdbi) {
-        this.itvalbdbi = itvalbdbi;
+    public void setStairway(String stairway) {
+        this.stairway = stairway;
     }
 
-    public BigDecimal getPtvalorref() {
-        return ptvalorref;
+    public String getFloor() {
+        return floor;
     }
 
-    public void setPtvalorref(BigDecimal ptvalorref) {
-        this.ptvalorref = ptvalorref;
+    public void setFloor(String floor) {
+        this.floor = floor;
     }
 
-    public String getCdzonaurba() {
-        return cdzonaurba;
+    public String getDoor() {
+        return door;
     }
 
-    public void setCdzonaurba(String cdzonaurba) {
-        this.cdzonaurba = cdzonaurba;
+    public void setDoor(String door) {
+        this.door = door;
     }
 
-    public String getTlobservac() {
-        return tlobservac;
+    public String getObservations() {
+        return observations;
     }
 
-    public void setTlobservac(String tlobservac) {
-        this.tlobservac = tlobservac;
+    public void setObservations(String observations) {
+        this.observations = observations;
     }
 
-    public String getDsprovinci() {
-        return dsprovinci;
+    public BigDecimal getReferenceValue() {
+        return referenceValue;
     }
 
-    public void setDsprovinci(String dsprovinci) {
-        this.dsprovinci = dsprovinci;
+    public void setReferenceValue(BigDecimal referenceValue) {
+        this.referenceValue = referenceValue;
     }
 
-    public String getDsmunicipi() {
-        return dsmunicipi;
+    public String getHasReferenceValue() {
+        return hasReferenceValue;
     }
 
-    public void setDsmunicipi(String dsmunicipi) {
-        this.dsmunicipi = dsmunicipi;
+    public void setHasReferenceValue(String hasReferenceValue) {
+        this.hasReferenceValue = hasReferenceValue;
     }
 
-    public String getDstipobien() {
-        return dstipobien;
+    public String getReferenceValueValid() {
+        return referenceValueValid;
     }
 
-    public void setDstipobien(String dstipobien) {
-        this.dstipobien = dstipobien;
+    public void setReferenceValueValid(String referenceValueValid) {
+        this.referenceValueValid = referenceValueValid;
     }
 
-    public String getDssituaci2() {
-        return dssituaci2;
+    public BigDecimal getTransmissionValue() {
+        return transmissionValue;
     }
 
-    public void setDssituaci2(String dssituaci2) {
-        this.dssituaci2 = dssituaci2;
-    }
-
-    public String getDspais() {
-        return dspais;
-    }
-
-    public void setDspais(String dspais) {
-        this.dspais = dspais;
+    public void setTransmissionValue(BigDecimal transmissionValue) {
+        this.transmissionValue = transmissionValue;
     }
 }
